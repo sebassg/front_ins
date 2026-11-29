@@ -34,11 +34,11 @@ API no necesita CORS. Para apuntar a otro backend: `API_URL=http://host:3000 npm
 | Ruta | Endpoint | Historia |
 |---|---|---|
 | `/iniciar-sesion` | `POST auth/iniciar-sesion` | HU07-E1, HU12-E1 |
-| `/recuperar-contrasena` | `POST auth/recuperar-contrasena` | HU07-E3 |
-| `/restablecer-contrasena?token=` | `POST auth/restablecer-contrasena` | HU07-E3 (enlace del correo) |
-| `/reenviar-activacion` | `POST auth/reenviar-activacion` | HU07-E1 |
-| `/activar-cuenta?token=` | `POST auth/activar` | HU07-E1 (enlace del correo) |
-| `/` | `GET usuarios/yo` | HU12-E1 (protegida) |
+| `/recuperar-contrasena` | `POST auth/recuperar-contrasena` | HU07-E6 |
+| `/restablecer-contrasena?token=` | `POST auth/restablecer-contrasena` | HU07-E7 · HU07-E8 si venció (enlace del correo) |
+| `/reenviar-activacion` | `POST auth/reenviar-activacion` | HU14-E2 |
+| `/activar-cuenta?token=` | `POST auth/activar` | HU14-E1 · HU14-E3 si venció (enlace del correo) |
+| `/` | `GET usuarios/yo` | HU12-E6 (protegida) |
 
 `/restablecer-contrasena` y `/activar-cuenta` son las URLs que el backend pone
 en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
@@ -48,12 +48,16 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 - **Intentos restantes, cuenta bloqueada y cuenta desactivada** (frames
   35:678, 35:707, 35:724): el backend responde siempre el mismo 401 genérico
   (HU07-E2), así que el front no puede saber cuántos intentos quedan ni si la
-  cuenta está bloqueada o inactiva. La alerta recuerda la regla del bloqueo y
-  esas dos pantallas no se implementan hasta que la API exponga ese estado.
+  cuenta está bloqueada (HU07-E3) o desactivada (HU07-E5). La alerta recuerda la
+  regla del bloqueo y esas dos pantallas no se implementan hasta que la API exponga
+  ese estado.
 - **Entrada según rol** (35:608, 35:643): la tarjeta «Salida de hoy» y las
   acciones dependen de HU02–HU09. Hoy la entrada muestra el saludo, el rol y el
   menú de cada rol; las secciones pendientes lo dicen.
-- **Menú del rol ADMINISTRATIVO**: no tiene frame; usa Inicio, Usuarios y Más.
+- **Menú del rol ADMINISTRATIVO**: el diseño **sí** lo cubre —es el quinto menú de
+  `design/src/body/c-nav.html` y la variante 38:15 del set *Navegación inferior*—,
+  pero los tres difieren: aquí hay 3 destinos (Inicio · Usuarios · Más), el diseño da
+  otros 3 (Estudiantes · Cuentas · Más) y HU12-E1 pide 7. Discrepancia abierta.
 - Recuperar, restablecer y activar no tienen frame: siguen «Acceso único».
 
 ## Sesión

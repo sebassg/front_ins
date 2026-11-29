@@ -13,7 +13,11 @@ export interface DestinoMenu {
  * HU12-E1: cada persona ve solo las funciones de su rol; lo prohibido no se
  * muestra en gris, directamente no está.
  *
- * ACUDIENTE y DOCENTE salen del diseño; ADMINISTRATIVO no tiene frame aún.
+ * Los tres salen del diseño: ADMINISTRATIVO es el quinto menú de
+ * `design/src/body/c-nav.html` y la variante 38:15 del set «Navegación inferior».
+ * Lo que ocurre es que los tres difieren: aquí hay 3 destinos (Inicio · Usuarios ·
+ * Más), el diseño da otros 3 (Estudiantes · Cuentas · Más) y HU12-E1 pide 7. Esa
+ * discrepancia está abierta; ver los ítems A-2 y X-2 del plan de correcciones.
  */
 export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ACUDIENTE: [
@@ -25,12 +29,12 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   DOCENTE: [
     { ruta: '/', etiqueta: 'Escanear', icono: '⊡', historia: 'HU04' },
     { ruta: '/grupo', etiqueta: 'Mi grupo', icono: '⊞', historia: 'HU04' },
-    { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷', historia: 'HU09' },
+    { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷', historia: 'HU11' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
   ADMINISTRATIVO: [
     { ruta: '/', etiqueta: 'Inicio', icono: '⌂' },
-    { ruta: '/usuarios', etiqueta: 'Usuarios', icono: '⊞', historia: 'HU12' },
+    { ruta: '/usuarios', etiqueta: 'Usuarios', icono: '⊞', historia: 'HU13' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
 };

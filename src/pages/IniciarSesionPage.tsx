@@ -48,8 +48,8 @@ export function IniciarSesionPage() {
   });
 
   // HU07-E2: el backend responde el mismo 401 sea cual sea la causa
-  // (contraseña, bloqueo, cuenta inactiva), así que la pantalla tampoco
-  // distingue. Solo recuerda la regla del bloqueo.
+  // (contraseña, bloqueo HU07-E3, cuenta desactivada HU07-E5), así que la
+  // pantalla tampoco distingue. Solo recuerda la regla del bloqueo.
   const credencialesInvalidas = rechazo?.status === 401;
 
   return (
