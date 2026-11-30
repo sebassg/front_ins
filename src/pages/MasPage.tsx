@@ -5,7 +5,10 @@ import { useAuth } from '../auth/auth-context';
 import { Alerta } from '../components/Alerta';
 import { Cargando } from '../components/Cargando';
 
-/** «Más»: el perfil que devuelve GET usuarios/yo y el cierre de sesión. */
+/**
+ * «Más»: el perfil que devuelve GET usuarios/yo (HU27-E6) y el cierre de sesión
+ * en el dispositivo (HU33-E6).
+ */
 export function MasPage() {
   const { cerrarSesion } = useAuth();
   const perfil = useQuery({ queryKey: ['perfil'], queryFn: authApi.perfil });

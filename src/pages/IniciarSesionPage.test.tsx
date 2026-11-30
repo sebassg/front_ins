@@ -30,7 +30,7 @@ const perfil = {
   estado: 'ACTIVO',
 };
 
-describe('inicio de sesión (HU07 / HU12)', () => {
+describe('inicio de sesión (HU12 / HU27)', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('valida los campos antes de llamar al API', async () => {
@@ -77,7 +77,7 @@ describe('inicio de sesión (HU07 / HU12)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
 
     expect(await screen.findByRole('heading', { name: 'Hola, Ana' })).toBeInTheDocument();
-    // HU12-E1: el menú del acudiente, sin las funciones de otros roles.
+    // HU27-E1: el menú del acudiente, sin las funciones de otros roles.
     const menu = screen.getByRole('navigation', { name: 'Menú principal' });
     expect(menu).toHaveTextContent(/Inicio.*Mi pase.*Autorizar.*Más/);
     expect(menu).not.toHaveTextContent('Escanear');
@@ -132,6 +132,11 @@ describe('inicio de sesión (HU07 / HU12)', () => {
     const menu = await screen.findByRole('navigation', { name: 'Menú principal' });
     expect(menu).toHaveTextContent(/Escanear.*Mi grupo.*Hora salida.*Más/);
     expect(menu).not.toHaveTextContent('Autorizar');
+
+    // El único identificador del backlog que llega a la pantalla: una sección
+    // pendiente cita la historia que la abre, nunca su épica.
+    await userEvent.click(screen.getByRole('link', { name: /Hora salida/ }));
+    expect(await screen.findByText('Esta sección llega con HU23.')).toBeInTheDocument();
   });
 
   it('sin sesión, una ruta protegida lleva al login', async () => {

@@ -11,7 +11,7 @@ import { Campo } from '../components/Campo';
 
 /**
  * «Acceso único» (Figma 35:580) y «Credenciales incorrectas» (35:678).
- * HU07-E1 / HU12-E1: una sola entrada; el rol lo decide el backend.
+ * HU12-E1 / HU27-E1: una sola entrada; el rol lo decide el backend.
  */
 export function IniciarSesionPage() {
   const { iniciarSesion } = useAuth();
@@ -47,8 +47,8 @@ export function IniciarSesionPage() {
     }
   });
 
-  // HU07-E2: el backend responde el mismo 401 sea cual sea la causa
-  // (contraseña, bloqueo HU07-E3, cuenta desactivada HU07-E5), así que la
+  // HU12-E2: el backend responde el mismo 401 sea cual sea la causa
+  // (contraseña, bloqueo HU12-E3, cuenta desactivada HU12-E5), así que la
   // pantalla tampoco distingue. Solo recuerda la regla del bloqueo.
   const credencialesInvalidas = rechazo?.status === 401;
 

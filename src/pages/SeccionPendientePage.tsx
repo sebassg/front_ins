@@ -7,7 +7,7 @@ export function SeccionPendientePage() {
   const { usuario } = useAuth();
   const { pathname } = useLocation();
   const destino = usuario && MENU_POR_ROL[usuario.rol].find((d) => d.ruta === pathname);
-  // Una ruta que no está en el menú del rol no existe para esa persona (HU12-E2).
+  // Una ruta que no está en el menú del rol no existe para esa persona (HU27-E2).
   if (!destino) return <Navigate to="/" replace />;
 
   return (

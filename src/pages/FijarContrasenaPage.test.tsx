@@ -15,7 +15,7 @@ function renderizar(url: string) {
   );
 }
 
-describe('restablecer contraseña (HU07-E7)', () => {
+describe('restablecer contraseña (HU12-E7)', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('envía el token del enlace con la contraseña nueva', async () => {

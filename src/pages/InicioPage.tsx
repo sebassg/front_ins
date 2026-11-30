@@ -5,8 +5,10 @@ import { MENU_POR_ROL } from '../auth/menu-por-rol';
 /**
  * «Entrada según rol» (Figma 35:608 / 35:643). La tarjeta de «Salida de hoy»
  * y las acciones del diseño dependen de historias que el backend aún no
- * expone; por ahora la entrada confirma quién ingresó y con qué rol (HU12-E6, el
- * perfil propio) y muestra el menú de ese rol (HU12-E1).
+ * expone; por ahora la entrada confirma quién ingresó y con qué rol —el
+ * aterrizaje tras el acceso, HU12-E1 para el acudiente y HU27-E1 para el
+ * personal— y muestra el menú de ese rol (HU27-E1). El perfil que devuelve la
+ * API se consulta en «Más» (HU27-E6), no aquí.
  */
 export function InicioPage() {
   const { usuario } = useAuth();

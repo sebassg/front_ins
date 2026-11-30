@@ -31,9 +31,9 @@ const VARIANTES = {
 } as const;
 
 /**
- * Destino de los enlaces del correo: /restablecer-contrasena?token=… (HU07-E7, y
- * HU07-E8 si el enlace venció o ya se usó) y /activar-cuenta?token=… (HU14-E1, y
- * HU14-E3 si venció). Sin frame en Figma: sigue «Acceso único».
+ * Destino de los enlaces del correo: /restablecer-contrasena?token=… (HU12-E7, y
+ * HU12-E8 si el enlace venció o ya se usó) y /activar-cuenta?token=… (HU33-E1, y
+ * HU33-E3 si venció). Sin frame en Figma: sigue «Acceso único».
  */
 export function FijarContrasenaPage({ variante }: { variante: keyof typeof VARIANTES }) {
   const { titulo, exito, enviar, pedirOtro } = VARIANTES[variante];

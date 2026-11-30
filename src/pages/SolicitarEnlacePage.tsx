@@ -27,7 +27,7 @@ const VARIANTES = {
 } as const;
 
 /**
- * HU07-E6 (solicitar la recuperación) y HU14-E2 (reenviar la activación). No hay frame en Figma: sigue el
+ * HU12-E6 (solicitar la recuperación) y HU33-E2 (reenviar la activación). No hay frame en Figma: sigue el
  * lenguaje de «Acceso único». El backend responde lo mismo exista o no el
  * documento, y la pantalla tampoco lo distingue.
  */
