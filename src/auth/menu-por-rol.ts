@@ -15,12 +15,12 @@ export interface DestinoMenu {
  *
  * Cada destino pendiente cita la historia que lo abre, no su épica, porque el
  * rótulo se renderiza: `/hora-salida` es HU23 (de EP05, hora de salida) y
- * `/usuarios` es HU29 (de EP06, cuentas del personal).
+ * `/cuentas` es HU29 (de EP06, cuentas del personal).
  *
  * Los tres menús son los de la tabla de HU27-E1, que manda sobre el diseño.
  * El administrativo es el más largo porque coordinación y rectoría son
  * funciones de ese mismo rol (D-04); su pantalla de entrada es Estudiantes.
- * `/usuarios` conserva su ruta y se rotula «Cuentas», como en el backlog.
+ * Estudiantes no lleva `historia` porque ya está construida (HU01 a HU03).
  */
 export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ACUDIENTE: [
@@ -36,8 +36,8 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
   ADMINISTRATIVO: [
-    { ruta: '/', etiqueta: 'Estudiantes', icono: '⊞', historia: 'HU02' },
-    { ruta: '/usuarios', etiqueta: 'Cuentas', icono: '◉', historia: 'HU29' },
+    { ruta: '/estudiantes', etiqueta: 'Estudiantes', icono: '⊞' },
+    { ruta: '/cuentas', etiqueta: 'Cuentas', icono: '◉', historia: 'HU29' },
     { ruta: '/incidentes', etiqueta: 'Incidentes', icono: '▲', historia: 'HU11' },
     { ruta: '/excepciones', etiqueta: 'Excepciones', icono: '◇', historia: 'HU14' },
     { ruta: '/restricciones', etiqueta: 'Restricciones', icono: '⊘', historia: 'HU08' },
