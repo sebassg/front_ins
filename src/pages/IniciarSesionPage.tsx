@@ -90,6 +90,11 @@ export function IniciarSesionPage() {
         <Link className="boton boton--terciario" to="/recuperar-contrasena">
           ¿Olvidaste tu contraseña?
         </Link>
+        {/* HU12-E4: el error es genérico, así que la salida a una cuenta sin
+            activar tiene que estar siempre a la vista. */}
+        <Link className="boton boton--terciario" to="/reenviar-activacion">
+          ¿Aún no activas tu cuenta?
+        </Link>
       </form>
     </AccesoLayout>
   );

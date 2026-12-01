@@ -12,7 +12,10 @@ export const numeroDocumento = z
 export const iniciarSesionSchema = z.object({
   numeroDocumento,
   // Al iniciar sesión no se validan reglas de la contraseña (HU12-E2).
-  contrasena: z.string().min(1, 'Escribe tu contraseña').max(128),
+  contrasena: z
+    .string()
+    .min(1, 'Escribe tu contraseña')
+    .max(128, 'La contraseña no puede superar 128 caracteres'),
 });
 export type IniciarSesionForm = z.infer<typeof iniciarSesionSchema>;
 

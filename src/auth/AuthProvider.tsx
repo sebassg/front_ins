@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { authApi } from '../api/auth';
-import { registrarManejadorSesion, renovarSesion } from '../api/client';
+import { registrarManejadorSesion, renovarSesion, rolDelAccessToken } from '../api/client';
 import {
   borrarSesion,
   guardarSesion,
@@ -46,8 +46,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       alRenovar: (tokens) => {
         accessToken.current = tokens.accessToken;
         refreshToken.current = tokens.refreshToken;
+        // HU27-E4: la API vuelve a leer el rol al renovar y lo pone en el
+        // access token nuevo; si cambió, la sesión sigue con el rol nuevo.
+        const rol = rolDelAccessToken(tokens.accessToken);
         const guardada = leerSesion();
-        if (guardada) guardarSesion({ ...guardada, refreshToken: tokens.refreshToken });
+        const usuarioVigente =
+          guardada && rol && rol !== guardada.usuario.rol
+            ? { ...guardada.usuario, rol }
+            : guardada?.usuario;
+        if (guardada && usuarioVigente) {
+          guardarSesion({ usuario: usuarioVigente, refreshToken: tokens.refreshToken });
+        }
+        if (rol) setUsuario((actual) => (actual && actual.rol !== rol ? { ...actual, rol } : actual));
       },
       alExpirar: limpiar,
     });
@@ -88,8 +98,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [limpiar]);
 
   const valor = useMemo<AuthContexto>(
-    () => ({ estado, usuario, iniciarSesion, cerrarSesion }),
-    [estado, usuario, iniciarSesion, cerrarSesion],
+    () => ({ estado, usuario, iniciarSesion, cerrarSesion, descartarSesionLocal: limpiar }),
+    [estado, usuario, iniciarSesion, cerrarSesion, limpiar],
   );
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;
