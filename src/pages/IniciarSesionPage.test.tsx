@@ -192,7 +192,11 @@ describe('inicio de sesión (HU12 / HU27)', () => {
     expect(menu).toHaveTextContent(
       /Estudiantes.*Cuentas.*Incidentes.*Excepciones.*Restricciones.*Bitácora.*Más/,
     );
-    expect(screen.getByRole('link', { name: /Estudiantes/ })).toHaveAttribute('aria-current', 'page');
+    // El menú ya aparece en «/»; InicioPage redirige a /estudiantes en el render
+    // siguiente, así que hay que esperar la redirección en vez de leerla al instante.
+    await vi.waitFor(() =>
+      expect(screen.getByRole('link', { name: /Estudiantes/ })).toHaveAttribute('aria-current', 'page'),
+    );
   });
 
   it('ofrece pedir de nuevo el enlace de activación (HU12-E4)', () => {
