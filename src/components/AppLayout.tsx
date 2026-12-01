@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../auth/auth-context';
 import { MENU_POR_ROL } from '../auth/menu-por-rol';
+import { MENSAJE_SIN_PERMISO } from '../api/client';
+import { Alerta } from './Alerta';
 import { EncabezadoContexto, type Encabezado } from './encabezado';
 
 /**
@@ -17,6 +19,8 @@ export function AppLayout() {
   if (!usuario) return null;
   const menu = MENU_POR_ROL[usuario.rol];
   const enInicio = ubicacion.pathname === '/';
+  const accesoDenegado =
+    (ubicacion.state as { accesoDenegado?: boolean } | null)?.accesoDenegado === true;
   // En el inicio no hay a dónde volver: el botón solo aparece en las secciones.
   const volverA = encabezado?.volverA ?? (enInicio ? undefined : '/');
   const titulo = encabezado?.titulo ?? `${usuario.nombres} ${usuario.apellidos}`;
@@ -38,6 +42,7 @@ export function AppLayout() {
           <p className="barra__titulo t-h3">{titulo}</p>
         </header>
         <main className={`app__cuerpo${encabezado?.pleno ? ' app__cuerpo--pleno' : ''}`}>
+          {accesoDenegado && <Alerta nivel="critica" titulo={MENSAJE_SIN_PERMISO} />}
           <Outlet />
         </main>
         {!encabezado?.sinNavegacion && (

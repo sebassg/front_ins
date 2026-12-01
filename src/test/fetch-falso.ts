@@ -26,3 +26,9 @@ export function fetchFalso(rutas: Record<string, Manejador>) {
 }
 
 export const cuerpo = (init: RequestInit) => JSON.parse(String(init.body)) as Record<string, unknown>;
+
+/** Access token con la forma de un JWT: solo importa la carga, que el cliente lee. */
+export function tokenFalso(carga: Record<string, unknown>): string {
+  const b64 = btoa(JSON.stringify(carga)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `cabecera.${b64}.firma`;
+}

@@ -9,7 +9,7 @@ import type {
   RegistrarEstudianteBody,
 } from './tipos';
 
-/** Endpoints de back_ins/src/modules/estudiantes (HU01, personal administrativo). */
+/** Endpoints de back_ins/src/modules/estudiantes (EP01: HU01 a HU03, personal administrativo). */
 
 export const POR_PAGINA = 20;
 

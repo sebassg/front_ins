@@ -1,7 +1,7 @@
 import { peticion } from './client';
 import type { PerfilUsuario, SesionIniciada } from './tipos';
 
-/** Endpoints de back_ins/src/modules/auth y usuarios (HU07, HU12). */
+/** Endpoints de back_ins/src/modules/auth y usuarios (HU12, HU27). */
 
 export interface RespuestaEnlace {
   mensaje: string;

@@ -101,7 +101,7 @@ export function EditarFichaPage() {
 
 /**
  * Formulario de la plantilla «Cambio guardado y auditado» (Figma 49:225,
- * HU01-E3). No hay frame para los datos del estudiante: siguen la misma
+ * HU03-E1 y HU03-E2). No hay frame para los datos del estudiante: siguen la misma
  * plantilla. El historial se arma con lo que trae la ficha, porque el backend
  * no expone la auditoría.
  */

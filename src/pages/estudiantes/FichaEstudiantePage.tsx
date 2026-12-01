@@ -32,7 +32,7 @@ function BadgeAcudiente({ acudiente }: { acudiente: AcudienteFicha }) {
   return null;
 }
 
-/** «Ficha del estudiante» (Figma 49:155, HU01-E3). */
+/** «Ficha del estudiante» (Figma 49:155, HU02-E2). */
 export function FichaEstudiantePage() {
   const { uuid = '' } = useParams();
   const registro = useLocation().state as EstadoRegistro | null;
@@ -113,12 +113,12 @@ export function FichaEstudiantePage() {
         <p className="tarjeta t-pequeno t-suave">Este estudiante no tiene acudiente titular.</p>
       )}
 
-      {/* Terceros autorizados llega con HU03: la tarjeta se muestra, sin enlace. */}
+      {/* Terceros autorizados llega con HU05: la tarjeta se muestra, sin enlace. */}
       <section className="tarjeta" aria-label="Terceros autorizados">
         <div className="tarjeta__fila">
           <div className="ficha__info">
             <p className="tarjeta__titulo">Terceros autorizados</p>
-            <p className="t-pequeno t-suave">Disponible con HU03</p>
+            <p className="t-pequeno t-suave">Disponible con HU05</p>
           </div>
           <span className="tarjeta__chevron" aria-hidden="true">
             ›

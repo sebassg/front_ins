@@ -1,4 +1,4 @@
-import type { TokenPair } from './tipos';
+import { ROLES, type Rol, type TokenPair } from './tipos';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api/v1';
 
@@ -19,7 +19,11 @@ export class ApiError extends Error {
   }
 }
 
+/** HU27-E2: el texto exacto del backlog, en la pantalla y para un 403. */
+export const MENSAJE_SIN_PERMISO = 'No tiene permisos para esta función';
+
 const MENSAJES_POR_ESTADO: Record<number, string> = {
+  403: MENSAJE_SIN_PERMISO,
   429: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.',
   500: 'Ocurrió un error en el servidor. Inténtalo de nuevo más tarde.',
   502: 'El servicio no está disponible. Inténtalo de nuevo más tarde.',
@@ -101,6 +105,22 @@ export function renovarSesion(): Promise<boolean> {
     renovacionEnCurso = null;
   });
   return renovacionEnCurso;
+}
+
+/**
+ * Rol que trae el access token. Solo se lee para pintar el menú: quien decide
+ * qué se permite es la API, que valida la firma (HU27-E2).
+ */
+export function rolDelAccessToken(token: string): Rol | null {
+  try {
+    const carga = token.split('.')[1];
+    if (!carga) return null;
+    const json = atob(carga.replace(/-/g, '+').replace(/_/g, '/'));
+    const { rol } = JSON.parse(json) as { rol?: unknown };
+    return (ROLES as readonly unknown[]).includes(rol) ? (rol as Rol) : null;
+  } catch {
+    return null;
+  }
 }
 
 // --- Peticiones --------------------------------------------------------------

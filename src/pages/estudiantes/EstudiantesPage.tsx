@@ -21,7 +21,7 @@ function useDiferido(valor: string, ms = 300) {
   return diferido;
 }
 
-/** «Listado» de estudiantes (Figma 49:21, HU01-E3). */
+/** «Listado» de estudiantes (Figma 49:21, HU02-E1). */
 export function EstudiantesPage() {
   useEncabezado({ titulo: 'Estudiantes', volverA: '', pleno: true });
   const [texto, setTexto] = useState('');

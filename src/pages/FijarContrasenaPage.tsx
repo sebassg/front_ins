@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useSearchParams } from 'react-router';
 import { authApi } from '../api/auth';
 import { ApiError } from '../api/client';
+import { useAuth } from '../auth/auth-context';
 import { nuevaContrasenaSchema, type NuevaContrasenaForm } from '../auth/esquemas';
 import { AccesoLayout, PantallaEstado } from '../components/AccesoLayout';
 import { Alerta } from '../components/Alerta';
@@ -18,6 +19,8 @@ const VARIANTES = {
     },
     enviar: authApi.restablecerContrasena,
     pedirOtro: '/recuperar-contrasena',
+    // HU12-E7: el servidor ya cerró todas las sesiones; la de este equipo también.
+    cierraSesiones: true,
   },
   activar: {
     titulo: 'Activa tu cuenta',
@@ -27,15 +30,18 @@ const VARIANTES = {
     },
     enviar: authApi.activarCuenta,
     pedirOtro: '/reenviar-activacion',
+    cierraSesiones: false,
   },
 } as const;
 
 /**
- * Destino de los enlaces del correo: /restablecer-contrasena?token=… (HU07-E3)
- * y /activar-cuenta?token=…. Sin frame en Figma: sigue «Acceso único».
+ * Destino de los enlaces del correo: /restablecer-contrasena?token=… (HU12-E7, y
+ * HU12-E8 si el enlace venció o ya se usó) y /activar-cuenta?token=… (HU33-E1, y
+ * HU33-E3 si venció). Sin frame en Figma: sigue «Acceso único».
  */
 export function FijarContrasenaPage({ variante }: { variante: keyof typeof VARIANTES }) {
-  const { titulo, exito, enviar, pedirOtro } = VARIANTES[variante];
+  const { titulo, exito, enviar, pedirOtro, cierraSesiones } = VARIANTES[variante];
+  const { descartarSesionLocal } = useAuth();
   const [params] = useSearchParams();
   const token = params.get('token');
   const [listo, setListo] = useState(false);
@@ -56,6 +62,7 @@ export function FijarContrasenaPage({ variante }: { variante: keyof typeof VARIA
     setErrorServidor(null);
     try {
       await enviar(token, contrasena);
+      if (cierraSesiones) descartarSesionLocal();
       setListo(true);
     } catch (error) {
       // 400: el enlace venció o ya se usó; no tiene sentido reintentar.

@@ -67,7 +67,7 @@ export function Rutas() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<InicioPage />} />
           <Route path="/mas" element={<MasPage />} />
-          {/* HU01: estudiantes y acudientes titulares, solo personal administrativo. */}
+          {/* EP01 (HU01 a HU03): estudiantes y acudientes titulares, solo personal administrativo. */}
           <Route element={<RutaPorRol roles={['ADMINISTRATIVO']} />}>
             <Route path="/estudiantes" element={<EstudiantesPage />} />
             <Route path="/estudiantes/nuevo" element={<RegistrarEstudiantePage />} />

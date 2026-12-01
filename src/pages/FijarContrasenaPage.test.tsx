@@ -1,21 +1,29 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cuerpo, fetchFalso } from '../test/fetch-falso';
+import { guardarSesion, leerSesion } from '../api/sesion-storage';
+import { AuthProvider } from '../auth/AuthProvider';
+import { cuerpo, fetchFalso, tokenFalso } from '../test/fetch-falso';
 import { FijarContrasenaPage } from './FijarContrasenaPage';
 
 function renderizar(url: string) {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <MemoryRouter initialEntries={[url]}>
-      <Routes>
-        <Route path="/restablecer-contrasena" element={<FijarContrasenaPage variante="restablecer" />} />
-      </Routes>
-    </MemoryRouter>,
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[url]}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/restablecer-contrasena" element={<FijarContrasenaPage variante="restablecer" />} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 }
 
-describe('restablecer contraseña (HU07-E3)', () => {
+describe('restablecer contraseña (HU12-E7)', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('envía el token del enlace con la contraseña nueva', async () => {
@@ -30,6 +38,28 @@ describe('restablecer contraseña (HU07-E3)', () => {
 
     expect(await screen.findByText('Contraseña actualizada')).toBeInTheDocument();
     expect(cuerpo(llamadas[0].init)).toEqual({ token: 'abc123', contrasena: 'nueva-clave-1' });
+  });
+
+  it('olvida la sesión de este equipo, que el servidor ya cerró', async () => {
+    guardarSesion({
+      refreshToken: 'r-1',
+      usuario: { uuid: 'u-1', nombres: 'Ana', apellidos: 'Gómez', rol: 'ACUDIENTE' },
+    });
+    fetchFalso({
+      'POST /auth/renovar': () => ({
+        status: 200,
+        body: { accessToken: tokenFalso({ rol: 'ACUDIENTE' }), refreshToken: 'r-2' },
+      }),
+      'POST /auth/restablecer-contrasena': () => ({ status: 204 }),
+    });
+    renderizar('/restablecer-contrasena?token=abc123');
+
+    await userEvent.type(screen.getByLabelText('Contraseña nueva'), 'nueva-clave-1');
+    await userEvent.type(screen.getByLabelText('Confirma la contraseña'), 'nueva-clave-1');
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar contraseña' }));
+
+    expect(await screen.findByText('Contraseña actualizada')).toBeInTheDocument();
+    expect(leerSesion()).toBeNull();
   });
 
   it('exige que las contraseñas coincidan y tengan 8 caracteres', async () => {

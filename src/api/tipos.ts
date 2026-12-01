@@ -33,7 +33,7 @@ export const NOMBRE_ROL: Record<Rol, string> = {
   ADMINISTRATIVO: 'Administrativo',
 };
 
-// --- Estudiantes y acudientes titulares (HU01) -------------------------------
+// --- Estudiantes y acudientes titulares (EP01) -------------------------------
 
 export const TIPOS_DOCUMENTO = {
   RC: 'Registro civil',

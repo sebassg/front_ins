@@ -548,6 +548,14 @@ input {
   color: var(--tinta-acento);
 }
 
+.navegacion__item > .t-etiqueta {
+  /* El menú administrativo tiene siete destinos (HU27-E1): en un teléfono
+     angosto el rótulo se recorta en vez de desbordar la barra. */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .navegacion__icono {
   font-size: 16px;
   line-height: 1.35;

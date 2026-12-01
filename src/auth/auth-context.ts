@@ -8,6 +8,11 @@ export interface AuthContexto {
   usuario: UsuarioSesion | null;
   iniciarSesion: (numeroDocumento: string, contrasena: string) => Promise<void>;
   cerrarSesion: () => Promise<void>;
+  /**
+   * Olvida la sesión de este equipo sin avisar al servidor: para cuando el
+   * servidor ya la cerró, como al restablecer la contraseña (HU12-E7).
+   */
+  descartarSesionLocal: () => void;
 }
 
 export const AuthContext = createContext<AuthContexto | null>(null);

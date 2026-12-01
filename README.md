@@ -14,8 +14,8 @@ de las variables del archivo.
 
 | Entrega | Historias | Pantallas |
 |---|---|---|
-| v1 | HU07 (inicio de sesión del acudiente) · HU12 (inicio de sesión del personal por rol) | Login, recuperar y restablecer contraseña, activar cuenta, inicio con perfil y rol |
-| v2 | HU01 (estudiantes y acudientes titulares, personal administrativo) | Listado y búsqueda, registro, ficha, edición con historial |
+| v1 | HU12 (inicio de sesión del acudiente) · HU27 (inicio de sesión del personal por rol) · HU33 (activación de la cuenta y sesión) | Login, recuperar y restablecer contraseña, activar cuenta, inicio con perfil y rol |
+| v2 | EP01: HU01 (registrar estudiante) · HU02 (consultar estudiantes) · HU03 (actualizar ficha), personal administrativo | Listado y búsqueda, registro, ficha, edición con historial |
 
 ## Puesta en marcha
 
@@ -34,16 +34,19 @@ API no necesita CORS. Para apuntar a otro backend: `API_URL=http://host:3000 npm
 
 | Ruta | Endpoint | Historia |
 |---|---|---|
-| `/iniciar-sesion` | `POST auth/iniciar-sesion` | HU07-E1, HU12-E1 |
-| `/recuperar-contrasena` | `POST auth/recuperar-contrasena` | HU07-E3 |
-| `/restablecer-contrasena?token=` | `POST auth/restablecer-contrasena` | HU07-E3 (enlace del correo) |
-| `/reenviar-activacion` | `POST auth/reenviar-activacion` | HU07-E1 |
-| `/activar-cuenta?token=` | `POST auth/activar` | HU07-E1 (enlace del correo) |
-| `/` | `GET usuarios/yo` | HU12-E1 (protegida; ADMINISTRATIVO va a `/estudiantes`) |
-| `/estudiantes` | `GET estudiantes?buscar&pagina&porPagina` | HU01-E3 (solo ADMINISTRATIVO) |
-| `/estudiantes/nuevo` | `GET grupos` · `POST estudiantes` | HU01-E1, HU01-E2 |
-| `/estudiantes/:uuid` | `GET estudiantes/:uuid` | HU01-E3 |
-| `/estudiantes/:uuid/editar` | `PATCH estudiantes/:uuid` · `PATCH estudiantes/:uuid/acudientes/:uuidAcudiente` | HU01-E3 |
+| `/iniciar-sesion` | `POST auth/iniciar-sesion` | HU12-E1, HU27-E1 |
+| `/recuperar-contrasena` | `POST auth/recuperar-contrasena` | HU12-E6 |
+| `/restablecer-contrasena?token=` | `POST auth/restablecer-contrasena` | HU12-E7 · HU12-E8 si venció (enlace del correo) |
+| `/reenviar-activacion` | `POST auth/reenviar-activacion` | HU33-E2 |
+| `/activar-cuenta?token=` | `POST auth/activar` | HU33-E1 · HU33-E3 si venció (enlace del correo) |
+| `/` | — *(la sesión ya trae el perfil)* | HU12-E1 · HU27-E1 (protegida; ADMINISTRATIVO va a `/estudiantes`) |
+| `/mas` | `GET usuarios/yo` | HU27-E6 · HU33-E6 (protegida) |
+| `/estudiantes` | `GET estudiantes?buscar&pagina&porPagina` | HU02-E1 (solo ADMINISTRATIVO; otro rol, HU02-E4) |
+| `/estudiantes/nuevo` | `GET grupos` · `POST estudiantes` | HU01-E1 a HU01-E7 |
+| `/estudiantes/:uuid` | `GET estudiantes/:uuid` | HU02-E2 · HU02-E3 si no existe |
+| `/estudiantes/:uuid/editar` | `PATCH estudiantes/:uuid` · `PATCH estudiantes/:uuid/acudientes/:uuidAcudiente` | HU03-E1 a HU03-E5 |
+| `/:seccion` | — | Sección pendiente del menú del rol; fuera del menú, HU27-E2 (protegida) |
+| `*` | — | Redirige a `/` |
 
 `/restablecer-contrasena` y `/activar-cuenta` son las URLs que el backend pone
 en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
@@ -52,14 +55,17 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 
 - **Intentos restantes, cuenta bloqueada y cuenta desactivada** (frames
   35:678, 35:707, 35:724): el backend responde siempre el mismo 401 genérico
-  (HU07-E2), así que el front no puede saber cuántos intentos quedan ni si la
-  cuenta está bloqueada o inactiva. La alerta recuerda la regla del bloqueo y
-  esas dos pantallas no se implementan hasta que la API exponga ese estado.
+  (HU12-E2), así que el front no puede saber cuántos intentos quedan ni si la
+  cuenta está bloqueada (HU12-E3) o desactivada (HU12-E5). La alerta recuerda la
+  regla del bloqueo, y las pantallas de cuenta bloqueada y desactivada no se implementan hasta que la API exponga
+  ese estado.
 - **Entrada según rol** (35:608, 35:643): la tarjeta «Salida de hoy» y las
-  acciones dependen de HU02–HU09. Hoy la entrada muestra el saludo, el rol y el
-  menú de cada rol; las secciones pendientes lo dicen.
-- **Menú del rol ADMINISTRATIVO**: el de la plantilla HU01 (Estudiantes, Cuentas,
-  Más). Cuentas (HU12) sigue pendiente.
+  acciones dependen de HU04 (el pase), HU05 (autorizar a un tercero), HU06 (la
+  entrega en portería) y EP04 (las excusas médicas). Hoy la entrada muestra el
+  saludo, el rol y el menú de cada rol; las secciones pendientes lo dicen.
+- **Menú del rol ADMINISTRATIVO**: sigue la tabla de HU27-E1 (*Estudiantes · Cuentas ·
+  Incidentes · Excepciones · Restricciones · Bitácora · Más*, con Estudiantes como
+  entrada), que es la fuente de verdad. El diseño todavía no lo refleja completo.
 - **Registrar estudiante** (49:83): el backend exige más de lo que muestra la
   plantilla. «Nombre completo» se divide en Nombres y Apellidos, y se agregan
   Fecha de nacimiento, Tipo de documento, Correo, Teléfono y Parentesco del
@@ -72,7 +78,7 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 - **Listado** (49:21): la plantilla no trae cómo llegar al registro; se usa el
   bloque «Acción» de la lista del grupo (20:702) con «Registrar estudiante».
   Los retirados llevan el badge Usado («⊘ Retirada»).
-- **Ficha** (49:155): «Terceros autorizados» se muestra sin enlace hasta HU03.
+- **Ficha** (49:155): «Terceros autorizados» se muestra sin enlace hasta HU05 (autorizar a un tercero).
 - **Editar ficha** (49:225): no hay frame para editar los datos del
   estudiante; siguen la misma plantilla en una sola pantalla con los del
   acudiente. El tipo y número de documento no se pueden cambiar (el backend no
@@ -92,7 +98,7 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
   aunque varias peticiones fallen a la vez: el backend trata una segunda
   rotación del mismo token como reuso y cierra la sesión entera.
 - Si el servidor rechaza el refresh token, la sesión se cierra localmente.
-- El login muestra el mensaje genérico del backend tal cual (HU07-E2) y nunca
+- El login muestra el mensaje genérico del backend tal cual (HU12-E2) y nunca
   se registran contraseñas ni tokens en la consola (RNF-03).
 
 ## Estructura
@@ -101,7 +107,7 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 src/
 ├── api/          cliente HTTP, endpoints y tipos (espejo de back_ins)
 ├── auth/         AuthProvider, guards de ruta y esquemas zod
-├── estudiantes/  esquemas, formatos y errores de HU01
+├── estudiantes/  esquemas, formatos y errores de EP01 (HU01 a HU03)
 ├── components/   piezas de UI compartidas
 ├── pages/        una pantalla por ruta
 └── test/         setup de Vitest y fetch simulado

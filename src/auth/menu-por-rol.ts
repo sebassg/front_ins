@@ -9,29 +9,39 @@ export interface DestinoMenu {
 }
 
 /**
- * «Navegación inferior» (Figma 10:81): un menú por rol, de 3 a 4 destinos.
- * HU12-E1: cada persona ve solo las funciones de su rol; lo prohibido no se
+ * «Navegación inferior» (Figma 10:81): un menú por rol, de 4 a 7 destinos.
+ * HU27-E1: cada persona ve solo las funciones de su rol; lo prohibido no se
  * muestra en gris, directamente no está.
  *
- * Los tres menús salen del diseño; el de ADMINISTRATIVO es el de la
- * plantilla HU01 (38:15). Su destino principal es el listado de estudiantes.
+ * Cada destino pendiente cita la historia que lo abre, no su épica, porque el
+ * rótulo se renderiza: `/hora-salida` es HU23 (de EP05, hora de salida) y
+ * `/cuentas` es HU29 (de EP06, cuentas del personal).
+ *
+ * Los tres menús son los de la tabla de HU27-E1, que manda sobre el diseño.
+ * El administrativo es el más largo porque coordinación y rectoría son
+ * funciones de ese mismo rol (D-04); su pantalla de entrada es Estudiantes.
+ * Estudiantes no lleva `historia` porque ya está construida (HU01 a HU03).
  */
 export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ACUDIENTE: [
     { ruta: '/', etiqueta: 'Inicio', icono: '⌂' },
-    { ruta: '/pase', etiqueta: 'Mi pase', icono: '◫', historia: 'HU02' },
-    { ruta: '/autorizar', etiqueta: 'Autorizar', icono: '✎', historia: 'HU03' },
+    { ruta: '/pase', etiqueta: 'Mi pase', icono: '◫', historia: 'HU04' },
+    { ruta: '/autorizar', etiqueta: 'Autorizar', icono: '✎', historia: 'HU05' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
   DOCENTE: [
-    { ruta: '/', etiqueta: 'Escanear', icono: '⊡', historia: 'HU04' },
-    { ruta: '/grupo', etiqueta: 'Mi grupo', icono: '⊞', historia: 'HU04' },
-    { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷', historia: 'HU09' },
+    { ruta: '/', etiqueta: 'Escanear', icono: '⊡', historia: 'HU06' },
+    { ruta: '/grupo', etiqueta: 'Mi grupo', icono: '⊞', historia: 'HU06' },
+    { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷', historia: 'HU23' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
   ADMINISTRATIVO: [
     { ruta: '/estudiantes', etiqueta: 'Estudiantes', icono: '⊞' },
-    { ruta: '/cuentas', etiqueta: 'Cuentas', icono: '⊕', historia: 'HU12' },
+    { ruta: '/cuentas', etiqueta: 'Cuentas', icono: '◉', historia: 'HU29' },
+    { ruta: '/incidentes', etiqueta: 'Incidentes', icono: '▲', historia: 'HU11' },
+    { ruta: '/excepciones', etiqueta: 'Excepciones', icono: '◇', historia: 'HU14' },
+    { ruta: '/restricciones', etiqueta: 'Restricciones', icono: '⊘', historia: 'HU08' },
+    { ruta: '/bitacora', etiqueta: 'Bitácora', icono: '≡', historia: 'HU22' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
 };

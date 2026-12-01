@@ -29,7 +29,7 @@ const pagina = {
   ],
 };
 
-describe('listado de estudiantes (HU01-E3)', () => {
+describe('listado de estudiantes (HU02-E1)', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('el personal administrativo entra al listado con su menú', async () => {
@@ -82,12 +82,21 @@ describe('listado de estudiantes (HU01-E3)', () => {
     expect(screen.queryByRole('navigation', { name: 'Menú principal' })).not.toBeInTheDocument();
   });
 
-  it('otro rol no entra a estudiantes', async () => {
+  it('otro rol no entra a estudiantes y se le dice por qué (HU02-E4, HU27-E2)', async () => {
     fetchFalso({ ...rutaRenovar });
     renderizarConSesion('/estudiantes', 'DOCENTE');
 
     const menu = await screen.findByRole('navigation', { name: 'Menú principal' });
     expect(menu).toHaveTextContent(/Escanear.*Mi grupo/);
     expect(screen.queryByText('Buscar por nombre o documento')).not.toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('No tiene permisos para esta función');
+  });
+
+  it('la denegación sigue visible cuando la entrada redirige al listado (HU27-E2)', async () => {
+    fetchFalso({ ...rutaRenovar, 'GET /estudiantes': () => ({ status: 200, body: pagina }) });
+    renderizarConSesion('/pase');
+
+    expect(await screen.findByRole('list', { name: 'Estudiantes' })).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('No tiene permisos para esta función');
   });
 });

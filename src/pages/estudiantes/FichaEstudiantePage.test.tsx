@@ -5,7 +5,7 @@ import { cuerpo, fetchFalso } from '../../test/fetch-falso';
 import { ficha, grupos, UUID, UUID_ACUDIENTE } from '../../test/datos-estudiantes';
 import { renderizarConSesion, rutaRenovar } from '../../test/renderizar';
 
-describe('ficha del estudiante (HU01-E3)', () => {
+describe('ficha del estudiante (HU02-E2)', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.useRealTimers();
@@ -45,7 +45,7 @@ describe('ficha del estudiante (HU01-E3)', () => {
   });
 });
 
-describe('editar ficha (HU01-E3)', () => {
+describe('editar ficha (HU03-E1)', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('envía solo lo que cambió, guarda a nombre de quien edita y lo registra en el historial', async () => {
