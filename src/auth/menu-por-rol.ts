@@ -9,7 +9,7 @@ export interface DestinoMenu {
 }
 
 /**
- * «Navegación inferior» (Figma 10:81): un menú por rol, de 3 a 4 destinos.
+ * «Navegación inferior» (Figma 10:81): un menú por rol, de 4 a 7 destinos.
  * HU27-E1: cada persona ve solo las funciones de su rol; lo prohibido no se
  * muestra en gris, directamente no está.
  *
@@ -17,11 +17,10 @@ export interface DestinoMenu {
  * rótulo se renderiza: `/hora-salida` es HU23 (de EP05, hora de salida) y
  * `/usuarios` es HU29 (de EP06, cuentas del personal).
  *
- * Los tres salen del diseño: ADMINISTRATIVO es el quinto menú de
- * `design/src/body/c-nav.html` y la variante 38:15 del set «Navegación inferior».
- * Lo que ocurre es que los tres difieren: aquí hay 3 destinos (Inicio · Usuarios ·
- * Más), el diseño da otros 3 (Estudiantes · Cuentas · Más) y HU27-E1 pide 7. Esa
- * discrepancia está abierta; ver los ítems A-2 y X-2 del plan de correcciones.
+ * Los tres menús son los de la tabla de HU27-E1, que manda sobre el diseño.
+ * El administrativo es el más largo porque coordinación y rectoría son
+ * funciones de ese mismo rol (D-04); su pantalla de entrada es Estudiantes.
+ * `/usuarios` conserva su ruta y se rotula «Cuentas», como en el backlog.
  */
 export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ACUDIENTE: [
@@ -37,8 +36,12 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
   ADMINISTRATIVO: [
-    { ruta: '/', etiqueta: 'Inicio', icono: '⌂' },
-    { ruta: '/usuarios', etiqueta: 'Usuarios', icono: '⊞', historia: 'HU29' },
+    { ruta: '/', etiqueta: 'Estudiantes', icono: '⊞', historia: 'HU02' },
+    { ruta: '/usuarios', etiqueta: 'Cuentas', icono: '◉', historia: 'HU29' },
+    { ruta: '/incidentes', etiqueta: 'Incidentes', icono: '▲', historia: 'HU11' },
+    { ruta: '/excepciones', etiqueta: 'Excepciones', icono: '◇', historia: 'HU14' },
+    { ruta: '/restricciones', etiqueta: 'Restricciones', icono: '⊘', historia: 'HU08' },
+    { ruta: '/bitacora', etiqueta: 'Bitácora', icono: '≡', historia: 'HU22' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
 };

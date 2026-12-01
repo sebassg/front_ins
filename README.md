@@ -14,7 +14,7 @@ de las variables del archivo.
 
 | Entrega | Historias | Pantallas |
 |---|---|---|
-| v1 | HU12 (inicio de sesión del acudiente) · HU27 (inicio de sesión del personal por rol) | Login, recuperar y restablecer contraseña, activar cuenta, inicio con perfil y rol |
+| v1 | HU12 (inicio de sesión del acudiente) · HU27 (inicio de sesión del personal por rol) · HU33 (activación de la cuenta y sesión) | Login, recuperar y restablecer contraseña, activar cuenta, inicio con perfil y rol |
 
 ## Puesta en marcha
 
@@ -40,6 +40,8 @@ API no necesita CORS. Para apuntar a otro backend: `API_URL=http://host:3000 npm
 | `/activar-cuenta?token=` | `POST auth/activar` | HU33-E1 · HU33-E3 si venció (enlace del correo) |
 | `/` | — *(la sesión ya trae el perfil)* | HU12-E1 · HU27-E1 (protegida) |
 | `/mas` | `GET usuarios/yo` | HU27-E6 · HU33-E6 (protegida) |
+| `/:seccion` | — | Sección pendiente del menú del rol; fuera del menú, HU27-E2 (protegida) |
+| `*` | — | Redirige a `/` |
 
 `/restablecer-contrasena` y `/activar-cuenta` son las URLs que el backend pone
 en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
@@ -50,16 +52,15 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
   35:678, 35:707, 35:724): el backend responde siempre el mismo 401 genérico
   (HU12-E2), así que el front no puede saber cuántos intentos quedan ni si la
   cuenta está bloqueada (HU12-E3) o desactivada (HU12-E5). La alerta recuerda la
-  regla del bloqueo y esas dos pantallas no se implementan hasta que la API exponga
+  regla del bloqueo, y las pantallas de cuenta bloqueada y desactivada no se implementan hasta que la API exponga
   ese estado.
 - **Entrada según rol** (35:608, 35:643): la tarjeta «Salida de hoy» y las
   acciones dependen de HU04 (el pase), HU05 (autorizar a un tercero), HU06 (la
   entrega en portería) y EP04 (las excusas médicas). Hoy la entrada muestra el
   saludo, el rol y el menú de cada rol; las secciones pendientes lo dicen.
-- **Menú del rol ADMINISTRATIVO**: el diseño **sí** lo cubre —es el quinto menú de
-  `design/src/body/c-nav.html` y la variante 38:15 del set *Navegación inferior*—,
-  pero los tres difieren: aquí hay 3 destinos (Inicio · Usuarios · Más), el diseño da
-  otros 3 (Estudiantes · Cuentas · Más) y HU27-E1 pide 7. Discrepancia abierta.
+- **Menú del rol ADMINISTRATIVO**: sigue la tabla de HU27-E1 (*Estudiantes · Cuentas ·
+  Incidentes · Excepciones · Restricciones · Bitácora · Más*, con Estudiantes como
+  entrada), que es la fuente de verdad. El diseño todavía no lo refleja completo.
 - Recuperar, restablecer y activar no tienen frame: siguen «Acceso único».
 
 ## Sesión
