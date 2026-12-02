@@ -544,13 +544,14 @@ input {
   color: var(--texto-sutil);
 }
 
-.navegacion__item[aria-current='page'] {
+.navegacion__item[aria-current='page'],
+.navegacion__item--activo {
   color: var(--tinta-acento);
 }
 
 .navegacion__item > .t-etiqueta {
-  /* El menú administrativo tiene siete destinos (HU27-E1): en un teléfono
-     angosto el rótulo se recorta en vez de desbordar la barra. */
+  /* Red de seguridad: en un teléfono muy angosto el rótulo se recorta en vez
+     de desbordar la barra. */
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -559,6 +560,84 @@ input {
 .navegacion__icono {
   font-size: 16px;
   line-height: 1.35;
+}
+
+/* Pantalla «Más» (Figma 03-grupos «Más → Grupos»): filas de borde a borde
+   con icono en cuadro de 32 px, título y subtítulo. */
+.menu-lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  font: inherit;
+  text-align: left;
+  color: var(--texto);
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--superficie);
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.menu-fila:hover {
+  background: var(--superficie-2);
+}
+
+.menu-fila__icono {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tinta-acento);
+  background: var(--marca-suave);
+  border-radius: var(--radio-md);
+}
+
+.menu-fila__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.menu-fila__titulo {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.menu-fila__detalle {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+.menu-cuenta > summary {
+  list-style: none;
+}
+
+.menu-cuenta > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-cuenta__datos {
+  padding: var(--s3) var(--s4) var(--s4) calc(var(--s4) + 32px + var(--s3));
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
 }
 
 /* Tarjetas */

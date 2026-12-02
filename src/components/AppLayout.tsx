@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../auth/auth-context';
-import { MENU_POR_ROL } from '../auth/menu-por-rol';
+import { destinosBarra, destinosMas } from '../auth/menu-por-rol';
 import { MENSAJE_SIN_PERMISO } from '../api/client';
 import { Alerta } from './Alerta';
 import { EncabezadoContexto, type Encabezado } from './encabezado';
@@ -17,7 +17,11 @@ export function AppLayout() {
   const navegar = useNavigate();
   const [encabezado, setEncabezado] = useState<Encabezado | null>(null);
   if (!usuario) return null;
-  const menu = MENU_POR_ROL[usuario.rol];
+  const menu = destinosBarra(usuario.rol);
+  // Las secciones que se abren desde «Más» dejan «Más» marcado en la barra.
+  const enSeccionDeMas = destinosMas(usuario.rol).some(
+    (d) => ubicacion.pathname === d.ruta || ubicacion.pathname.startsWith(`${d.ruta}/`),
+  );
   const enInicio = ubicacion.pathname === '/';
   const accesoDenegado =
     (ubicacion.state as { accesoDenegado?: boolean } | null)?.accesoDenegado === true;
@@ -52,7 +56,11 @@ export function AppLayout() {
                 key={destino.ruta}
                 to={destino.ruta}
                 end={destino.ruta === '/'}
-                className="navegacion__item"
+                className={
+                  destino.ruta === '/mas' && enSeccionDeMas
+                    ? 'navegacion__item navegacion__item--activo'
+                    : 'navegacion__item'
+                }
               >
                 <span className="navegacion__icono" aria-hidden="true">
                   {destino.icono}

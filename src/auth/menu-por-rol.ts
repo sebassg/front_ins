@@ -6,19 +6,23 @@ export interface DestinoMenu {
   icono: string;
   /** Historia que implementa la sección; sin ella, es una sección pendiente. */
   historia?: string;
+  /** Vive en la pantalla «Más» y no en la «Navegación inferior». */
+  enMas?: boolean;
 }
 
 /**
- * «Navegación inferior» (Figma 10:81): un menú por rol, de 4 a 7 destinos.
- * HU27-E1: cada persona ve solo las funciones de su rol; lo prohibido no se
- * muestra en gris, directamente no está.
+ * Destinos de cada rol (HU27-E1): cada persona ve solo las funciones de su
+ * rol; lo prohibido no se muestra en gris, directamente no está. Esta lista es
+ * también la de rutas permitidas por rol (ver `SeccionPendientePage`).
+ *
+ * La «Navegación inferior» (Figma 10:81) lleva de tres a cuatro destinos; lo
+ * que no cabe va en «Más» (`enMas`). El administrativo reúne coordinación y
+ * rectoría (D-04), así que su barra es Estudiantes · Cuentas · Incidentes · Más
+ * (Figma 38:15) y Grupos, Excepciones, Restricciones y Bitácora se abren desde
+ * «Más» (D-29).
  *
  * Cada destino pendiente cita la historia que lo abre, no su épica, porque el
  * rótulo se renderiza: `/hora-salida` es HU23 (de EP05, hora de salida).
- *
- * Los tres menús son los de la tabla de HU27-E1, que manda sobre el diseño.
- * El administrativo es el más largo porque coordinación y rectoría son
- * funciones de ese mismo rol (D-04); su pantalla de entrada es Estudiantes.
  * Estudiantes y Cuentas no llevan `historia` porque ya están construidas
  * (HU01 a HU03; HU28 y HU29).
  */
@@ -37,11 +41,22 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ],
   ADMINISTRATIVO: [
     { ruta: '/estudiantes', etiqueta: 'Estudiantes', icono: '⊞' },
-    { ruta: '/cuentas', etiqueta: 'Cuentas', icono: '◉' },
-    { ruta: '/incidentes', etiqueta: 'Incidentes', icono: '▲', historia: 'HU11' },
-    { ruta: '/excepciones', etiqueta: 'Excepciones', icono: '◇', historia: 'HU14' },
-    { ruta: '/restricciones', etiqueta: 'Restricciones', icono: '⊘', historia: 'HU08' },
-    { ruta: '/bitacora', etiqueta: 'Bitácora', icono: '≡', historia: 'HU22' },
+    { ruta: '/cuentas', etiqueta: 'Cuentas', icono: '⊕' },
+    { ruta: '/incidentes', etiqueta: 'Incidentes', icono: '⚑', historia: 'HU11' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
+    { ruta: '/grupos', etiqueta: 'Grupos', icono: '▦', historia: 'HU37', enMas: true },
+    { ruta: '/excepciones', etiqueta: 'Excepciones', icono: '◇', historia: 'HU14', enMas: true },
+    { ruta: '/restricciones', etiqueta: 'Restricciones', icono: '⊘', historia: 'HU08', enMas: true },
+    { ruta: '/bitacora', etiqueta: 'Bitácora', icono: '≡', historia: 'HU22', enMas: true },
   ],
 };
+
+/** Lo que va en la «Navegación inferior». */
+export function destinosBarra(rol: Rol): DestinoMenu[] {
+  return MENU_POR_ROL[rol].filter((d) => !d.enMas);
+}
+
+/** Lo que se abre desde «Más». */
+export function destinosMas(rol: Rol): DestinoMenu[] {
+  return MENU_POR_ROL[rol].filter((d) => d.enMas);
+}
