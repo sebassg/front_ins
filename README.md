@@ -16,6 +16,7 @@ de las variables del archivo.
 |---|---|---|
 | v1 | HU12 (inicio de sesión del acudiente) · HU27 (inicio de sesión del personal por rol) · HU33 (activación de la cuenta y sesión) | Login, recuperar y restablecer contraseña, activar cuenta, inicio con perfil y rol |
 | v2 | EP01: HU01 (registrar estudiante) · HU02 (consultar estudiantes) · HU03 (actualizar ficha), personal administrativo | Listado y búsqueda, registro, ficha, edición con historial |
+| v3 | HU28 (crear la cuenta de un docente o administrativo) · HU29 parcial (listado con búsqueda y ficha), flujo F8 de Figma | Cuentas, nueva cuenta, ficha con reenvío del enlace de activación |
 
 ## Puesta en marcha
 
@@ -45,6 +46,9 @@ API no necesita CORS. Para apuntar a otro backend: `API_URL=http://host:3000 npm
 | `/estudiantes/nuevo` | `GET grupos` · `POST estudiantes` | HU01-E1 a HU01-E7 |
 | `/estudiantes/:uuid` | `GET estudiantes/:uuid` | HU02-E2 · HU02-E3 si no existe |
 | `/estudiantes/:uuid/editar` | `PATCH estudiantes/:uuid` · `PATCH estudiantes/:uuid/acudientes/:uuidAcudiente` | HU03-E1 a HU03-E5 |
+| `/cuentas` | `GET usuarios?buscar&pagina&porPagina` | HU29-E1 (solo ADMINISTRATIVO; otro rol, HU27-E2) |
+| `/cuentas/nueva` | `POST usuarios` | HU28-E1 a HU28-E3 |
+| `/cuentas/:uuid` | `GET usuarios/:uuid` · `POST auth/reenviar-activacion` | HU29-E2 · HU33-E2 si no la ha activado |
 | `/:seccion` | — | Sección pendiente del menú del rol; fuera del menú, HU27-E2 (protegida) |
 | `*` | — | Redirige a `/` |
 
@@ -78,6 +82,12 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 - **Listado** (49:21): la plantilla no trae cómo llegar al registro; se usa el
   bloque «Acción» de la lista del grupo (20:702) con «Registrar estudiante».
   Los retirados llevan el badge Usado («⊘ Retirada»).
+- **Cuentas del personal** (flujo F8, solo en Figma): «Asignarle un grupo» no
+  aparece en la confirmación ni en la ficha hasta que exista HU32. «Cuenta
+  creada» no es una pantalla aparte: es la ficha de la cuenta con la alerta de
+  éxito, como en el registro de estudiantes. El listado busca pero no filtra
+  por rol ni por estado (HU29-E1 completa queda pendiente), y el detalle de
+  cada fila dice el rol, no el grupo, porque la API todavía no asigna grupos.
 - **Ficha** (49:155): «Terceros autorizados» se muestra sin enlace hasta HU05 (autorizar a un tercero).
 - **Editar ficha** (49:225): no hay frame para editar los datos del
   estudiante; siguen la misma plantilla en una sola pantalla con los del
@@ -107,7 +117,9 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 src/
 ├── api/          cliente HTTP, endpoints y tipos (espejo de back_ins)
 ├── auth/         AuthProvider, guards de ruta y esquemas zod
-├── estudiantes/  esquemas, formatos y errores de EP01 (HU01 a HU03)
+├── estudiantes/  esquemas y formatos de EP01 (HU01 a HU03)
+├── cuentas/      esquema y etiquetas de las cuentas del personal (HU28, HU29)
+├── formularios/  errores del backend llevados a sus campos (compartido)
 ├── components/   piezas de UI compartidas
 ├── pages/        una pantalla por ruta
 └── test/         setup de Vitest y fetch simulado

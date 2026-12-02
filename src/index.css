@@ -959,3 +959,52 @@ a.fila-estudiante--restriccion:hover {
 .asiento__titulo {
   font-weight: 600;
 }
+
+/* --- Cuentas del personal (flujo F8, HU28) --- */
+
+/* Dos campos lado a lado («Tipo» + «Número de documento», «Nombres» + «Apellidos») */
+.par-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: start;
+}
+
+/* El rol como dos tarjetas: un radio nativo, accesible con teclado */
+.opciones-tarjeta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s2);
+}
+
+.opcion-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: var(--s3);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.opcion-tarjeta input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accion-primaria);
+}
+
+.opcion-tarjeta:has(input:checked) {
+  background: var(--marca-suave);
+  border: 2px solid var(--accion-primaria);
+}
+
+.opcion-tarjeta:has(input:focus-visible) {
+  outline: 2px solid var(--tinta-acento);
+  outline-offset: 2px;
+}

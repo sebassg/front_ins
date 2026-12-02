@@ -12,6 +12,9 @@ import { InicioPage } from './pages/InicioPage';
 import { MasPage } from './pages/MasPage';
 import { SeccionPendientePage } from './pages/SeccionPendientePage';
 import { SolicitarEnlacePage } from './pages/SolicitarEnlacePage';
+import { CuentasPage } from './pages/cuentas/CuentasPage';
+import { FichaCuentaPage } from './pages/cuentas/FichaCuentaPage';
+import { NuevaCuentaPage } from './pages/cuentas/NuevaCuentaPage';
 import { EditarFichaPage } from './pages/estudiantes/EditarFichaPage';
 import { EstudiantesPage } from './pages/estudiantes/EstudiantesPage';
 import { FichaEstudiantePage } from './pages/estudiantes/FichaEstudiantePage';
@@ -70,6 +73,10 @@ export function Rutas() {
           {/* EP01 (HU01 a HU03): estudiantes y acudientes titulares, solo personal administrativo. */}
           <Route element={<RutaPorRol roles={['ADMINISTRATIVO']} />}>
             <Route path="/estudiantes" element={<EstudiantesPage />} />
+            {/* HU28 y HU29 (flujo F8): cuentas del personal. */}
+            <Route path="/cuentas" element={<CuentasPage />} />
+            <Route path="/cuentas/nueva" element={<NuevaCuentaPage />} />
+            <Route path="/cuentas/:uuid" element={<FichaCuentaPage />} />
             <Route path="/estudiantes/nuevo" element={<RegistrarEstudiantePage />} />
             <Route path="/estudiantes/:uuid" element={<FichaEstudiantePage />} />
             <Route path="/estudiantes/:uuid/editar" element={<EditarFichaPage />} />

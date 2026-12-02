@@ -23,6 +23,8 @@ export interface PerfilUsuario {
   nombres: string;
   apellidos: string;
   correo: string | null;
+  /** HU28: identificador de ingreso del personal; `null` para los acudientes. */
+  usuarioInstitucional?: string | null;
   rol: Rol;
   estado: EstadoUsuario;
 }
@@ -160,4 +162,52 @@ export interface ActualizarAcudienteBody {
   telefono?: string | null;
   parentesco?: Parentesco;
   estado?: EstadoVinculo;
+}
+
+// --- Cuentas del personal (HU28, HU29) ---------------------------------------
+
+/** Los roles que se crean desde Cuentas: los acudientes los crea HU01. */
+export const ROLES_DE_PERSONAL = {
+  DOCENTE: 'Docente',
+  ADMINISTRATIVO: 'Administrativo',
+} as const;
+export type RolDePersonal = keyof typeof ROLES_DE_PERSONAL;
+
+/** Cuerpo de POST usuarios (HU28-E1). */
+export interface CrearCuentaBody {
+  tipoDocumento: TipoDocumento;
+  numeroDocumento: string;
+  nombres: string;
+  apellidos: string;
+  correo: string;
+  usuarioInstitucional: string;
+  telefono?: string;
+  rol: RolDePersonal;
+}
+
+/** Un resultado de GET usuarios (HU29-E1). */
+export interface CuentaDePersonal {
+  uuid: string;
+  tipoDocumento: TipoDocumento;
+  numeroDocumento: string;
+  nombres: string;
+  apellidos: string;
+  usuarioInstitucional: string | null;
+  rol: Rol;
+  estado: EstadoUsuario;
+}
+
+export interface PaginaCuentas {
+  total: number;
+  usuarios: CuentaDePersonal[];
+}
+
+/** GET usuarios/:uuid (HU29-E2). */
+export interface FichaDeCuenta extends CuentaDePersonal {
+  correo: string | null;
+  telefono: string | null;
+  creadoPor: string | null;
+  creadoEn: string;
+  /** Si ya definió su contraseña con el enlace de activación (HU33-E1). */
+  activada: boolean;
 }
