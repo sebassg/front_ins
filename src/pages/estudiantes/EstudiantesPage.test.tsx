@@ -88,8 +88,9 @@ describe('listado de estudiantes (HU02-E1)', () => {
 
     const menu = await screen.findByRole('navigation', { name: 'Menú principal' });
     expect(menu).toHaveTextContent(/Escanear.*Mi grupo/);
+    // La redirección a la entrada pinta el aviso después del menú: hay que esperarlo.
+    expect(await screen.findByRole('alert')).toHaveTextContent('No tiene permisos para esta función');
     expect(screen.queryByText('Buscar por nombre o documento')).not.toBeInTheDocument();
-    expect(screen.getByRole('alert')).toHaveTextContent('No tiene permisos para esta función');
   });
 
   it('la denegación sigue visible cuando la entrada redirige al listado (HU27-E2)', async () => {
@@ -97,6 +98,6 @@ describe('listado de estudiantes (HU02-E1)', () => {
     renderizarConSesion('/pase');
 
     expect(await screen.findByRole('list', { name: 'Estudiantes' })).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toHaveTextContent('No tiene permisos para esta función');
+    expect(await screen.findByRole('alert')).toHaveTextContent('No tiene permisos para esta función');
   });
 });
