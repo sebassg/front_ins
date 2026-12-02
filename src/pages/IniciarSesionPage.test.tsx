@@ -83,7 +83,8 @@ describe('inicio de sesión (HU12 / HU27)', () => {
     expect(menu).not.toHaveTextContent('Escanear');
 
     await userEvent.click(screen.getByRole('link', { name: /Más/ }));
-    expect(await screen.findByText('Acudiente')).toBeInTheDocument();
+    expect(await screen.findByText('Ana Gómez · Acudiente')).toBeInTheDocument();
+    expect(await screen.findByText('ana@example.com')).toBeInTheDocument();
     expect(cuerpo(llamadas[0].init)).toEqual({
       numeroDocumento: '1000000002',
       contrasena: 'clave-correcta',
@@ -189,9 +190,9 @@ describe('inicio de sesión (HU12 / HU27)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
 
     const menu = await screen.findByRole('navigation', { name: 'Menú principal' });
-    expect(menu).toHaveTextContent(
-      /Estudiantes.*Cuentas.*Incidentes.*Excepciones.*Restricciones.*Bitácora.*Más/,
-    );
+    // Figma 38:15: cuatro destinos; el resto se abre desde «Más» (D-29).
+    expect(menu).toHaveTextContent(/Estudiantes.*Cuentas.*Incidentes.*Más/);
+    expect(menu).not.toHaveTextContent(/Excepciones|Restricciones|Bitácora|Grupos/);
     // El menú ya aparece en «/»; InicioPage redirige a /estudiantes en el render
     // siguiente, así que hay que esperar la redirección en vez de leerla al instante.
     await vi.waitFor(() =>
