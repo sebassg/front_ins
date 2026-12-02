@@ -26,7 +26,7 @@ const VARIANTES = {
     titulo: 'Activa tu cuenta',
     exito: {
       titulo: 'Cuenta activada',
-      texto: 'Ya puedes ingresar con tu documento y la contraseña que definiste.',
+      texto: 'Ya puedes ingresar con tu documento o tu usuario institucional y la contraseña que definiste.',
     },
     enviar: authApi.activarCuenta,
     pedirOtro: '/reenviar-activacion',

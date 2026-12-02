@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { estudiantesApi, POR_PAGINA } from '../../api/estudiantes';
 import { Alerta } from '../../components/Alerta';
@@ -8,18 +8,9 @@ import { Campo } from '../../components/Campo';
 import { Cargando } from '../../components/Cargando';
 import { FilaEstudiante } from '../../components/FilaEstudiante';
 import { useEncabezado } from '../../components/encabezado';
+import { useDiferido } from '../../components/useDiferido';
 import { badgeEstudiante } from '../../estudiantes/etiquetas';
 import { iniciales } from '../../estudiantes/formato';
-
-/** Espera a que la persona deje de escribir antes de buscar. */
-function useDiferido(valor: string, ms = 300) {
-  const [diferido, setDiferido] = useState(valor);
-  useEffect(() => {
-    const t = setTimeout(() => setDiferido(valor), ms);
-    return () => clearTimeout(t);
-  }, [valor, ms]);
-  return diferido;
-}
 
 /** «Listado» de estudiantes (Figma 49:21, HU02-E1). */
 export function EstudiantesPage() {

@@ -16,7 +16,7 @@ import { Alerta } from '../../components/Alerta';
 import { Campo, CampoSelector } from '../../components/Campo';
 import { Cargando } from '../../components/Cargando';
 import { useEncabezado } from '../../components/encabezado';
-import { aplicarErroresDelServidor, resumenErrores } from '../../estudiantes/errores';
+import { aplicarErroresDelServidor, resumenErrores } from '../../formularios/errores';
 import { editarFichaSchema, type EditarFichaForm } from '../../estudiantes/esquemas';
 import { ESTADO_ESTUDIANTE, ESTADO_VINCULO } from '../../estudiantes/etiquetas';
 import { fechaAsiento, formatearDocumento, formatearTelefono } from '../../estudiantes/formato';

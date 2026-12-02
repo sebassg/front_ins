@@ -8,7 +8,7 @@ import { PARENTESCOS, TIPOS_DOCUMENTO, type RegistrarEstudianteBody } from '../.
 import { Alerta } from '../../components/Alerta';
 import { Campo, CampoSelector } from '../../components/Campo';
 import { useEncabezado } from '../../components/encabezado';
-import { aplicarErroresDelServidor, resumenErrores } from '../../estudiantes/errores';
+import { aplicarErroresDelServidor, resumenErrores } from '../../formularios/errores';
 import {
   registrarEstudianteSchema,
   type RegistrarEstudianteForm,
