@@ -24,7 +24,8 @@ export interface DestinoMenu {
  * Cada destino pendiente cita la historia que lo abre, no su épica, porque el
  * rótulo se renderiza: `/hora-salida` es HU23 (de EP05, hora de salida).
  * Estudiantes, Cuentas, Grupos y Mi grupo no llevan `historia` porque ya
- * están construidas (HU01 a HU03; HU28 y HU29; HU36 a HU38 y HU32; HU37-E3).
+ * están construidas (HU01 a HU03; HU28 y HU29; HU36 a HU38 y HU32; HU37-E3),
+ * igual que Hora salida (HU23).
  */
 export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ACUDIENTE: [
@@ -36,7 +37,7 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   DOCENTE: [
     { ruta: '/', etiqueta: 'Escanear', icono: '⊡', historia: 'HU06' },
     { ruta: '/grupo', etiqueta: 'Mi grupo', icono: '⊞' },
-    { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷', historia: 'HU23' },
+    { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
   ADMINISTRATIVO: [

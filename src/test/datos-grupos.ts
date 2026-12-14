@@ -47,6 +47,7 @@ export const grupos: GrupoResumen[] = [
 export const detalleA: GrupoDetalle = {
   ...grupos[0],
   horarioProgramado: null,
+  proximosCambios: [],
   listaEstudiantes: [{ uuid: 'e-1', nombres: 'Pepito', apellidos: 'Pérez' }],
   historial: [
     {
@@ -67,6 +68,7 @@ export const detalleA: GrupoDetalle = {
 export const detalleB: GrupoDetalle = {
   ...grupos[1],
   horarioProgramado: null,
+  proximosCambios: [],
   listaEstudiantes: [],
   historial: [],
 };

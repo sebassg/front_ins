@@ -19,9 +19,11 @@ import { EditarFichaPage } from './pages/estudiantes/EditarFichaPage';
 import { EstudiantesPage } from './pages/estudiantes/EstudiantesPage';
 import { FichaEstudiantePage } from './pages/estudiantes/FichaEstudiantePage';
 import { RegistrarEstudiantePage } from './pages/estudiantes/RegistrarEstudiantePage';
+import { CambiarHoraPage } from './pages/grupos/CambiarHoraPage';
 import { EditarGrupoPage } from './pages/grupos/EditarGrupoPage';
 import { GrupoPage } from './pages/grupos/GrupoPage';
 import { GruposPage } from './pages/grupos/GruposPage';
+import { HoraSalidaPage } from './pages/grupos/HoraSalidaPage';
 import { HorarioGrupoPage } from './pages/grupos/HorarioGrupoPage';
 import { MiGrupoPage } from './pages/grupos/MiGrupoPage';
 import { NuevoGrupoPage } from './pages/grupos/NuevoGrupoPage';
@@ -94,10 +96,15 @@ export function Rutas() {
             <Route path="/grupos/:id/editar" element={<EditarGrupoPage />} />
             <Route path="/grupos/:id/horario" element={<HorarioGrupoPage />} />
             <Route path="/grupos/:id/titular" element={<TitularGrupoPage />} />
+            {/* HU23-E4: el personal administrativo cambia la hora de cualquier grupo. */}
+            <Route path="/grupos/:id/cambiar-hora" element={<CambiarHoraPage />} />
           </Route>
           {/* HU37-E3: la docente ve su grupo en modo lectura. */}
           <Route element={<RutaPorRol roles={['DOCENTE']} />}>
             <Route path="/grupo" element={<MiGrupoPage />} />
+            {/* HU23: la titular cambia la hora de salida de unos días de su grupo. */}
+            <Route path="/hora-salida" element={<HoraSalidaPage />} />
+            <Route path="/hora-salida/:id/cambiar" element={<CambiarHoraPage />} />
           </Route>
           <Route path="/:seccion" element={<SeccionPendientePage />} />
         </Route>

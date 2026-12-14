@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { Alerta } from '../../components/Alerta';
 import { Cargando } from '../../components/Cargando';
 import { HistorialCambios } from '../../components/HistorialCambios';
+import { ProximosCambios } from '../../components/ProximosCambios';
 import { ResumenHorario } from '../../components/ResumenHorario';
 import { useEncabezado } from '../../components/encabezado';
 import { asientoDelGrupo, nombreDe } from '../../grupos/etiquetas';
@@ -26,8 +27,8 @@ function Dato({ etiqueta, children }: { etiqueta: string; children: ReactNode })
 
 /**
  * Detalle de un grupo (HU37-E2): titular, estudiantes activos, horario
- * semanal, el horario que rige desde mañana si se cambió (HU38-E2) y el
- * historial (HU38-E3). Sin titular, lo dice arriba y ofrece asignarla (HU32-E1).
+ * semanal, el horario que rige desde mañana si se cambió (HU38-E2), los
+ * próximos cambios puntuales (HU23) y el historial (HU38-E3). Sin titular, lo dice arriba y ofrece asignarla (HU32-E1).
  */
 export function GrupoPage() {
   const { id, grupo } = useGrupo();
@@ -57,7 +58,8 @@ export function GrupoPage() {
       {aviso && <Alerta nivel="exito" titulo={aviso} />}
       {!g.docente && (
         <Alerta nivel="advertencia" titulo="Sin docente titular">
-          Nadie recibe los avisos de este grupo ni puede cambiar su hora de salida.
+          Nadie recibe los avisos de este grupo como titular. El personal administrativo igual puede
+          cambiar la hora de unos días.
         </Alerta>
       )}
 
@@ -80,8 +82,12 @@ export function GrupoPage() {
           titulo={`Desde el ${fechaCorta(g.horarioProgramado.vigenteDesde)}`}
         />
       )}
-      <Link className="boton boton--secundario" to={`/grupos/${id}/horario`}>
-        ◷ Cambiar el horario semanal
+      <ProximosCambios cambios={g.proximosCambios} />
+      <Link className="boton boton--secundario" to={`/grupos/${id}/cambiar-hora`}>
+        ◷ Cambiar la hora de unos días
+      </Link>
+      <Link className="boton boton--terciario" to={`/grupos/${id}/horario`}>
+        Cambiar el horario semanal
       </Link>
 
       {g.listaEstudiantes.length > 0 && (
