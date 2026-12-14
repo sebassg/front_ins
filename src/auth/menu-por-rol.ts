@@ -23,8 +23,8 @@ export interface DestinoMenu {
  *
  * Cada destino pendiente cita la historia que lo abre, no su épica, porque el
  * rótulo se renderiza: `/hora-salida` es HU23 (de EP05, hora de salida).
- * Estudiantes y Cuentas no llevan `historia` porque ya están construidas
- * (HU01 a HU03; HU28 y HU29).
+ * Estudiantes, Cuentas, Grupos y Mi grupo no llevan `historia` porque ya
+ * están construidas (HU01 a HU03; HU28 y HU29; HU36 a HU38 y HU32; HU37-E3).
  */
 export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ACUDIENTE: [
@@ -35,7 +35,7 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
   ],
   DOCENTE: [
     { ruta: '/', etiqueta: 'Escanear', icono: '⊡', historia: 'HU06' },
-    { ruta: '/grupo', etiqueta: 'Mi grupo', icono: '⊞', historia: 'HU06' },
+    { ruta: '/grupo', etiqueta: 'Mi grupo', icono: '⊞' },
     { ruta: '/hora-salida', etiqueta: 'Hora salida', icono: '◷', historia: 'HU23' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
   ],
@@ -44,7 +44,7 @@ export const MENU_POR_ROL: Record<Rol, DestinoMenu[]> = {
     { ruta: '/cuentas', etiqueta: 'Cuentas', icono: '⊕' },
     { ruta: '/incidentes', etiqueta: 'Incidentes', icono: '⚑', historia: 'HU11' },
     { ruta: '/mas', etiqueta: 'Más', icono: '☰' },
-    { ruta: '/grupos', etiqueta: 'Grupos', icono: '▦', historia: 'HU37', enMas: true },
+    { ruta: '/grupos', etiqueta: 'Grupos', icono: '▦', enMas: true },
     { ruta: '/excepciones', etiqueta: 'Excepciones', icono: '◇', historia: 'HU14', enMas: true },
     { ruta: '/restricciones', etiqueta: 'Restricciones', icono: '⊘', historia: 'HU08', enMas: true },
     { ruta: '/bitacora', etiqueta: 'Bitácora', icono: '≡', historia: 'HU22', enMas: true },
