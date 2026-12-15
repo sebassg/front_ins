@@ -12,6 +12,7 @@ export const cuentas: CuentaDePersonal[] = [
     usuarioInstitucional: 'arestrepo',
     rol: 'DOCENTE',
     estado: 'ACTIVO',
+    ultimoIngreso: '2026-12-14T11:52:00.000Z',
   },
   {
     uuid: UUID_CUENTA,
@@ -22,6 +23,7 @@ export const cuentas: CuentaDePersonal[] = [
     usuarioInstitucional: 'lgaviria',
     rol: 'DOCENTE',
     estado: 'PENDIENTE_ACTIVACION',
+    ultimoIngreso: null,
   },
   {
     uuid: '66666666-6666-4666-8666-666666666666',
@@ -32,6 +34,7 @@ export const cuentas: CuentaDePersonal[] = [
     usuarioInstitucional: 'psoto',
     rol: 'ADMINISTRATIVO',
     estado: 'ACTIVO',
+    ultimoIngreso: '2026-12-13T12:30:00.000Z',
   },
 ];
 

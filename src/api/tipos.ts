@@ -195,6 +195,14 @@ export interface CuentaDePersonal {
   usuarioInstitucional: string | null;
   rol: Rol;
   estado: EstadoUsuario;
+  /** Último inicio de sesión, en ISO 8601; `null` si nunca ha entrado. */
+  ultimoIngreso: string | null;
+}
+
+/** Filtros de GET usuarios (HU29-E1); vacío es «todos». */
+export interface FiltrosCuentas {
+  rol: Extract<Rol, 'DOCENTE' | 'ADMINISTRATIVO'> | '';
+  estado: EstadoUsuario | '';
 }
 
 export interface PaginaCuentas {

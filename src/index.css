@@ -808,6 +808,57 @@ input {
   background: var(--superficie);
 }
 
+/* Filtros de «Cuentas» (F8): chips con un <select> nativo dentro */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.filtro {
+  position: relative;
+  max-width: 100%;
+}
+
+.filtro select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: var(--s2) calc(var(--s3) + 20px) var(--s2) var(--s3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+  appearance: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-full);
+  cursor: pointer;
+}
+
+.filtro::after {
+  content: '▾';
+  position: absolute;
+  top: 50%;
+  right: var(--s3);
+  font-size: 13px;
+  color: var(--texto-suave);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.filtro--activo select {
+  color: var(--tinta-acento);
+  background: var(--marca-suave);
+  border-color: var(--accion-primaria);
+  box-shadow: inset 0 0 0 1px var(--accion-primaria);
+}
+
+.lista__resumen {
+  margin: 0;
+  padding: var(--s3) var(--s4) var(--s2);
+}
+
 .lista {
   display: flex;
   flex-direction: column;
@@ -861,6 +912,12 @@ a.fila-estudiante--restriccion:hover {
 
 .fila-estudiante__detalle {
   margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+.fila-estudiante__nota {
   font-size: 13px;
   line-height: 1.45;
   color: var(--texto-suave);
