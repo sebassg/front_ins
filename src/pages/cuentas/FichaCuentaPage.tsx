@@ -8,7 +8,7 @@ import { Avatar } from '../../components/Avatar';
 import { BadgeEstado } from '../../components/BadgeEstado';
 import { Cargando } from '../../components/Cargando';
 import { useEncabezado } from '../../components/encabezado';
-import { badgeCuenta, rolDeCuenta } from '../../cuentas/etiquetas';
+import { badgeCuenta, rolDeCuenta, textoUltimoIngreso } from '../../cuentas/etiquetas';
 import { formatearDocumento, iniciales } from '../../estudiantes/formato';
 import type { EstadoCuentaCreada } from './NuevaCuentaPage';
 
@@ -87,6 +87,8 @@ export function FichaCuentaPage() {
           <Dato etiqueta="Creada por">
             {c.creadoPor ?? 'Instalación'} · {FECHA.format(new Date(c.creadoEn))}
           </Dato>
+          <Dato etiqueta="Contraseña">{c.activada ? 'Definida' : 'Sin definir'}</Dato>
+          <Dato etiqueta="Último ingreso">{textoUltimoIngreso(c.ultimoIngreso)}</Dato>
           <Dato etiqueta="Estado">
             <BadgeEstado {...badgeCuenta(c.estado)} />
           </Dato>

@@ -20,6 +20,8 @@ describe('ficha de una cuenta del personal (HU29-E2)', () => {
     expect(screen.getByText('lgaviria')).toBeInTheDocument();
     expect(screen.getByText(/Patricia Soto ·/)).toBeInTheDocument();
     expect(screen.getByText('Sin activar')).toBeInTheDocument();
+    expect(screen.getByText('Sin definir')).toBeInTheDocument();
+    expect(screen.getByText('nunca')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Reenviar enlace de activación' }));
 

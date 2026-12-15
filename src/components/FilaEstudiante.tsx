@@ -11,6 +11,7 @@ export function FilaEstudiante({
   iniciales,
   nombre,
   detalle,
+  nota,
   badge,
   restriccion = false,
 }: {
@@ -18,6 +19,8 @@ export function FilaEstudiante({
   iniciales: string;
   nombre: string;
   detalle: string;
+  /** Segunda línea, más tenue: el último ingreso de una cuenta (HU29-E1). */
+  nota?: string;
   badge: ReactNode;
   restriccion?: boolean;
 }) {
@@ -30,6 +33,7 @@ export function FilaEstudiante({
       <span className="fila-estudiante__info">
         <span className="fila-estudiante__nombre">{nombre}</span>
         <span className="fila-estudiante__detalle">{detalle}</span>
+        {nota && <span className="fila-estudiante__nota">{nota}</span>}
       </span>
       {badge}
     </Link>

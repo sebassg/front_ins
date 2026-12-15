@@ -16,7 +16,7 @@ de las variables del archivo.
 |---|---|---|
 | v1 | HU12 (inicio de sesión del acudiente) · HU27 (inicio de sesión del personal por rol) · HU33 (activación de la cuenta y sesión) | Login, recuperar y restablecer contraseña, activar cuenta, inicio con perfil y rol |
 | v2 | EP01: HU01 (registrar estudiante) · HU02 (consultar estudiantes) · HU03 (actualizar ficha), personal administrativo | Listado y búsqueda, registro, ficha, edición con historial |
-| v3 | HU28 (crear la cuenta de un docente o administrativo) · HU29 parcial (listado con búsqueda y ficha), flujo F8 de Figma | Cuentas, nueva cuenta, ficha con reenvío del enlace de activación |
+| v3 | HU28 (crear la cuenta de un docente o administrativo) · HU29 (listado con búsqueda, filtros y último ingreso, y ficha), flujo F8 de Figma | Cuentas, nueva cuenta, ficha con reenvío del enlace de activación |
 
 ## Puesta en marcha
 
@@ -46,7 +46,7 @@ API no necesita CORS. Para apuntar a otro backend: `API_URL=http://host:3000 npm
 | `/estudiantes/nuevo` | `GET grupos` · `POST estudiantes` | HU01-E1 a HU01-E7 |
 | `/estudiantes/:uuid` | `GET estudiantes/:uuid` | HU02-E2 · HU02-E3 si no existe |
 | `/estudiantes/:uuid/editar` | `PATCH estudiantes/:uuid` · `PATCH estudiantes/:uuid/acudientes/:uuidAcudiente` | HU03-E1 a HU03-E5 |
-| `/cuentas` | `GET usuarios?buscar&pagina&porPagina` | HU29-E1 (solo ADMINISTRATIVO; otro rol, HU27-E2) |
+| `/cuentas` | `GET usuarios?rol&estado&buscar&pagina&porPagina` | HU29-E1 (solo ADMINISTRATIVO; otro rol, HU29-E3) |
 | `/cuentas/nueva` | `POST usuarios` | HU28-E1 a HU28-E3 |
 | `/cuentas/:uuid` | `GET usuarios/:uuid` · `POST auth/reenviar-activacion` | HU29-E2 · HU33-E2 si no la ha activado |
 | `/:seccion` | — | Sección pendiente del menú del rol; fuera del menú, HU27-E2 (protegida) |
@@ -85,9 +85,10 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
 - **Cuentas del personal** (flujo F8, solo en Figma): «Asignarle un grupo» no
   aparece en la confirmación ni en la ficha hasta que exista HU32. «Cuenta
   creada» no es una pantalla aparte: es la ficha de la cuenta con la alerta de
-  éxito, como en el registro de estudiantes. El listado busca pero no filtra
-  por rol ni por estado (HU29-E1 completa queda pendiente), y el detalle de
-  cada fila dice el rol, no el grupo, porque la API todavía no asigna grupos.
+  éxito, como en el registro de estudiantes. Los filtros por rol y
+  por estado son `<select>` nativos con forma de chip y van en la URL. El
+  detalle de cada fila dice el rol y el documento, no el grupo: `GET usuarios`
+  no lo trae.
 - **Ficha** (49:155): «Terceros autorizados» se muestra sin enlace hasta HU05 (autorizar a un tercero).
 - **Editar ficha** (49:225): no hay frame para editar los datos del
   estudiante; siguen la misma plantilla en una sola pantalla con los del

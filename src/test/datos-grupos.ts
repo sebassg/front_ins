@@ -14,9 +14,11 @@ export const CARLOS = {
   usuarioInstitucional: 'crios',
   rol: 'DOCENTE' as const,
   estado: 'ACTIVO' as const,
+  ultimoIngreso: null,
 };
 
-export const paginaDocentes: PaginaCuentas = { total: 4, usuarios: [...cuentas, CARLOS] };
+/** GET usuarios?rol=DOCENTE. */
+export const paginaDocentes: PaginaCuentas = { total: 3, usuarios: [ANA, LILIANA, CARLOS] };
 
 const L_V_12 = [1, 2, 3, 4, 5].map((dia) => ({ dia, hora: '12:00' }));
 const L_J_12_V_11 = [...L_V_12.slice(0, 4), { dia: 5, hora: '11:00' }];
