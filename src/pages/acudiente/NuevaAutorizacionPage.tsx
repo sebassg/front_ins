@@ -266,8 +266,13 @@ function Registrada({ resultado: { autorizacion: a, docente } }: { resultado: Au
           {docente.nombre} recibió el aviso por correo.
         </Alerta>
       ) : (
-        <Alerta nivel="info" titulo="No se pudo avisar a la docente por correo">
-          La autorización vale igual: la docente la verá en la lista de su grupo ese día.
+        <Alerta
+          nivel="info"
+          titulo={docente ? 'No se pudo avisar a la docente por correo' : 'El grupo aún no tiene docente titular'}
+        >
+          {docente
+            ? 'La autorización vale igual: la docente la verá en la lista de su grupo ese día.'
+            : 'La autorización vale igual: la portería la reconoce al validar el pase.'}
         </Alerta>
       )}
       <Link className="boton boton--primario" to={`/autorizar/${a.uuid}`}>
