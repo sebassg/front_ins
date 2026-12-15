@@ -7,14 +7,17 @@ export class ApiError extends Error {
   readonly status: number;
   /** Campo del formulario al que apunta el error de negocio (400/409). */
   readonly campo?: string;
+  /** Código del motivo, cuando el backend lo envía (HU05-E5, HU06). */
+  readonly codigo?: string;
   /** Todos los mensajes de validación (`"ruta: mensaje"`), si vinieron varios. */
   readonly mensajes: string[];
 
-  constructor(status: number, mensaje: string, detalle: { campo?: string; mensajes?: string[] } = {}) {
+  constructor(status: number, mensaje: string, detalle: { campo?: string; codigo?: string; mensajes?: string[] } = {}) {
     super(mensaje);
     this.name = 'ApiError';
     this.status = status;
     this.campo = detalle.campo;
+    this.codigo = detalle.codigo;
     this.mensajes = detalle.mensajes ?? [];
   }
 }
@@ -41,8 +44,15 @@ async function errorDeRespuesta(respuesta: Response): Promise<ApiError> {
   const porEstado = MENSAJES_POR_ESTADO[respuesta.status];
   if (porEstado) return new ApiError(respuesta.status, porEstado);
   try {
-    const { message, campo } = (await respuesta.json()) as { message?: unknown; campo?: unknown };
-    const detalle = { campo: typeof campo === 'string' && campo ? campo : undefined };
+    const { message, campo, codigo } = (await respuesta.json()) as {
+      message?: unknown;
+      campo?: unknown;
+      codigo?: unknown;
+    };
+    const detalle = {
+      campo: typeof campo === 'string' && campo ? campo : undefined,
+      codigo: typeof codigo === 'string' ? codigo : undefined,
+    };
     if (typeof message === 'string' && message) {
       return new ApiError(respuesta.status, message, detalle);
     }

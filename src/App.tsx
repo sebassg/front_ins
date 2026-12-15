@@ -12,6 +12,10 @@ import { InicioPage } from './pages/InicioPage';
 import { MasPage } from './pages/MasPage';
 import { SeccionPendientePage } from './pages/SeccionPendientePage';
 import { SolicitarEnlacePage } from './pages/SolicitarEnlacePage';
+import { AutorizacionesPage } from './pages/acudiente/AutorizacionesPage';
+import { MiPasePage } from './pages/acudiente/MiPasePage';
+import { NuevaAutorizacionPage } from './pages/acudiente/NuevaAutorizacionPage';
+import { PaseTerceroPage } from './pages/acudiente/PaseTerceroPage';
 import { CuentasPage } from './pages/cuentas/CuentasPage';
 import { FichaCuentaPage } from './pages/cuentas/FichaCuentaPage';
 import { NuevaCuentaPage } from './pages/cuentas/NuevaCuentaPage';
@@ -105,6 +109,13 @@ export function Rutas() {
             {/* HU23: la titular cambia la hora de salida de unos días de su grupo. */}
             <Route path="/hora-salida" element={<HoraSalidaPage />} />
             <Route path="/hora-salida/:id/cambiar" element={<CambiarHoraPage />} />
+          </Route>
+          {/* HU04 y HU05 (flujos F2 y F3): el pase y las autorizaciones del acudiente titular. */}
+          <Route element={<RutaPorRol roles={['ACUDIENTE']} />}>
+            <Route path="/pase" element={<MiPasePage />} />
+            <Route path="/autorizar" element={<AutorizacionesPage />} />
+            <Route path="/autorizar/nueva" element={<NuevaAutorizacionPage />} />
+            <Route path="/autorizar/:uuid" element={<PaseTerceroPage />} />
           </Route>
           <Route path="/:seccion" element={<SeccionPendientePage />} />
         </Route>

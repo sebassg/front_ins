@@ -306,3 +306,134 @@ export interface CambioRegistrado {
   dias: { fecha: string; horaAnterior: string; hora: string }[];
   avisados: number;
 }
+
+// --- Pase, autorización a un tercero y entrega (HU04, HU05, HU06) -------------
+
+export type TipoPase = 'TITULAR' | 'TERCERO' | 'EXCEPCION';
+
+/** Un adulto que puede retirar al estudiante. */
+export interface Adulto {
+  nombres: string;
+  apellidos: string;
+  tipoDocumento: TipoDocumento;
+  numeroDocumento: string;
+  parentesco: Parentesco;
+}
+
+export interface EstudianteDelPase {
+  uuid: string;
+  nombres: string;
+  apellidos: string;
+  grupo: string | null;
+}
+
+/** Hasta cuándo sirve un pase ese día: la hora de salida más el margen de la fila. */
+export interface Vigencia {
+  horaSalida: string;
+  validoHasta: string;
+}
+
+/** GET pases/mios (HU04): el pase de hoy de un estudiante a cargo. */
+export interface PaseDeHoy {
+  estado: 'VIGENTE' | 'USADO' | 'VENCIDO' | 'BLOQUEADO' | 'SIN_CLASE';
+  /** Lo que lleva el QR; solo si está vigente. */
+  codigo: string | null;
+  jornada: string;
+  vigencia: Vigencia | null;
+  entrega: { momento: string; adulto: string } | null;
+  estudiante: EstudianteDelPase;
+  portador: Adulto;
+}
+
+/** GET autorizaciones/ventana (HU05-E2): los días, decididos por el servidor. */
+export interface VentanaAutorizacion {
+  dias: number;
+  horasAntes: number;
+  fechas: {
+    fecha: string;
+    horaSalida: string | null;
+    disponible: boolean;
+    motivo: 'SIN_CLASE' | 'FUERA_DE_PLAZO' | null;
+  }[];
+}
+
+/** POST autorizaciones (HU05-E1). */
+export interface RegistrarAutorizacionBody {
+  estudianteUuid: string;
+  fecha: string;
+  nombres: string;
+  apellidos: string;
+  tipoDocumento: TipoDocumento;
+  numeroDocumento: string;
+  parentesco: Parentesco;
+}
+
+/** Una autorización, como la ve el titular que la otorgó (HU05-E7). */
+export interface Autorizacion {
+  uuid: string;
+  fecha: string;
+  estado: 'VIGENTE' | 'USADA' | 'CANCELADA' | 'VENCIDA';
+  tercero: Adulto;
+  estudiante: EstudianteDelPase;
+  usadaEn: string | null;
+}
+
+/** GET autorizaciones/:uuid/pase (HU05-E4). */
+export interface PaseDeTercero extends Autorizacion {
+  codigo: string | null;
+  vigencia: Vigencia | null;
+}
+
+/** Registrar o cancelar responde también a quién se le avisó. */
+export interface AutorizacionConAviso {
+  autorizacion: Autorizacion;
+  docente: { nombre: string; avisada: boolean } | null;
+}
+
+export type ResultadoValidacion = 'AUTORIZADO' | 'PASE_USADO' | 'NO_AUTORIZADO' | 'VENCIDO' | 'RESTRICCION';
+
+/** POST entregas/validar (HU06-E2 a E6, E8): uno por estudiante. */
+export interface Veredicto {
+  resultado: ResultadoValidacion;
+  motivo: string;
+  manual: boolean;
+  tipo: TipoPase | null;
+  adulto: Adulto | null;
+  /** El titular que autorizó al tercero. */
+  autorizo: string | null;
+  estudiante: EstudianteDelPase | null;
+  entregadoEn: string | null;
+}
+
+/** Lo que se presenta en la portería: el código escaneado o el documento digitado. */
+export type Presentado = { codigo: string } | { documento: string };
+
+export type EntregarBody = Presentado & { estudianteUuid?: string; documentoCotejado?: boolean };
+
+/** Respuesta 201 de POST entregas. */
+export interface EntregaRegistrada {
+  uuid: string;
+  momento: string;
+  estudiante: EstudianteDelPase;
+  adulto: string;
+  tipo: TipoPase;
+  manual: boolean;
+}
+
+/** GET entregas/grupo/:id (HU06-E1). */
+export interface SalidaDelGrupo {
+  grupo: { id: string; nombre: string };
+  jornada: string;
+  vigencia: Vigencia | null;
+  entregados: number;
+  total: number;
+  estudiantes: {
+    uuid: string;
+    nombres: string;
+    apellidos: string;
+    estado: 'PRESENTE' | 'ENTREGADO';
+    entrega: { momento: string; adulto: string; tipo: TipoPase; manual: boolean } | null;
+    terceros: string[];
+    restriccion: boolean;
+  }[];
+}
