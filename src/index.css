@@ -1420,3 +1420,380 @@ a.fila-estudiante--restriccion:hover {
   border: 0;
   cursor: pointer;
 }
+
+/* --- Pase QR (F2 y F3; HU04 y HU05) --- */
+/* Fondo oscuro detrás del pase: aísla el código y maximiza su contraste. */
+.pases {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--s4);
+  margin: calc(-1 * var(--s4));
+  padding: var(--s4);
+  background: #1e2a3c;
+}
+
+.pases__aviso {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--texto-sobre-oscuro);
+}
+
+.pase {
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+}
+
+.pase__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s4) var(--s5);
+  color: var(--texto-sobre-oscuro);
+  background: var(--barra);
+}
+
+.pase--tercero .pase__cabecera {
+  background: var(--tinta-acento);
+}
+
+.pase__estudiante {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.pase__detalle {
+  margin: 0;
+  font-size: 13px;
+}
+
+.pase__cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s6) var(--s5);
+  text-align: center;
+}
+
+.qr {
+  width: min(100%, 264px);
+  margin-bottom: var(--s2);
+  background: #fff;
+}
+
+.pase__sello {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--texto-sutil);
+}
+
+.pase__pie {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s4) var(--s5);
+  background: var(--superficie-2);
+  border-top: 1px dashed var(--borde);
+}
+
+.pase__valor {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pase--tercero .pase__pie {
+  color: var(--ambar-tinta);
+  background: var(--ambar-superficie);
+}
+
+.pase__recordatorio {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.salida-hoy {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+}
+
+.salida-hoy b {
+  font-family: var(--fuente-titulo);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupo-tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.grupo-tarjetas > h2 {
+  margin: 0;
+}
+
+.tarjeta--acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+/* El plazo de la autorización (F3 paso 2) */
+.plazo__titulo,
+.plazo__marcas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.plazo__marcas {
+  margin: 0;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.plazo__pista {
+  position: relative;
+  height: 8px;
+  margin: var(--s4) 0 var(--s3);
+  background: linear-gradient(90deg, var(--verde-tinta) 78%, var(--ambar-tinta) 78%);
+  border-radius: var(--radio-sm);
+}
+
+.plazo__pista span {
+  position: absolute;
+  top: -7px;
+  width: 3px;
+  height: 22px;
+  background: var(--texto);
+  border-radius: 2px;
+}
+
+/* --- Portería (F4; HU06) --- */
+.escaner {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s5);
+  padding: var(--s5);
+  text-align: center;
+  color: var(--texto-sobre-oscuro);
+  background: var(--barra);
+}
+
+.escaner p {
+  margin: 0;
+}
+
+.escaner__ventana {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #1e2a3c;
+  border: 4px solid var(--marca-suave);
+  border-radius: var(--radio-lg);
+}
+
+.escaner__ventana video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.escaner__ayuda {
+  max-width: 32ch;
+  font-size: 14px;
+}
+
+.escaner__pie {
+  padding: var(--s4);
+  background: var(--barra);
+}
+
+.fila-boton {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.lista--tarjeta {
+  gap: 1px;
+  overflow: hidden;
+  background: var(--borde);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+}
+
+.avance {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.avance p {
+  margin: 0;
+}
+
+.avance__dato {
+  font-family: var(--fuente-titulo);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El veredicto cubre toda la pantalla: no informa, decide. */
+.veredicto {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.veredicto--ok {
+  background: var(--verde-tinta);
+}
+
+.veredicto--no {
+  background: var(--ambar-tinta);
+}
+
+.veredicto--alto {
+  background: var(--critico-relleno);
+}
+
+.veredicto__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4);
+  min-height: 0;
+  padding: var(--s6) var(--s5);
+  overflow: auto;
+  text-align: center;
+}
+
+/* Centrado que no recorta el contenido si no cabe. */
+.veredicto__cuerpo > :first-child {
+  margin-top: auto;
+}
+
+.veredicto__cuerpo > :last-child {
+  margin-bottom: auto;
+}
+
+.veredicto__signo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  background: rgb(255 255 255 / 0.18);
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.veredicto__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.veredicto__motivo {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 16px;
+}
+
+.veredicto__ficha {
+  width: 100%;
+  margin: 0;
+  padding: var(--s4);
+  text-align: left;
+  background: rgb(0 0 0 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radio-lg);
+}
+
+.veredicto__ficha dt {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.veredicto__ficha dd {
+  margin: 0 0 var(--s2);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.veredicto__ficha dd:last-child {
+  margin-bottom: 0;
+}
+
+.veredicto__acciones {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4);
+  background: rgb(0 0 0 / 0.18);
+}
+
+.boton--sobre-color,
+.boton--borde-claro,
+.boton--apagado {
+  min-height: 56px;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radio-lg);
+}
+
+.boton--sobre-color {
+  color: var(--texto);
+  background: #fff;
+}
+
+.boton--borde-claro {
+  color: #fff;
+  background: none;
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+.boton--apagado:disabled {
+  color: #fff;
+  background: rgb(0 0 0 / 0.25);
+  cursor: not-allowed;
+}

@@ -1,16 +1,21 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router';
 import { gruposApi } from '../../api/grupos';
-import type { GrupoDetalle } from '../../api/tipos';
+import type { GrupoDetalle, SalidaDelGrupo } from '../../api/tipos';
 import { Alerta } from '../../components/Alerta';
+import { BadgeEstado } from '../../components/BadgeEstado';
 import { Cargando } from '../../components/Cargando';
 import { ResumenHorario } from '../../components/ResumenHorario';
 import { useEncabezado } from '../../components/encabezado';
 import { nombreDe } from '../../grupos/etiquetas';
+import { horaDe } from '../../pases/formato';
+import { Avance } from '../porteria/AvanceDeMisGrupos';
+import { useSalida } from '../porteria/useSalida';
 import { DIAS, diaDeHoy, fechaCorta, horaDelDia } from '../../grupos/horario';
 
 /**
- * «Mi grupo» de la docente (HU37-E3): su grupo en modo lectura, con el
- * horario semanal y sus estudiantes. El horario semanal lo define la
+ * «Mi grupo» de la docente: la salida de hoy con su avance y sus novedades
+ * (F4 paso 1; HU06-E1) y, en modo lectura, el horario semanal (HU37-E3). El horario semanal lo define la
  * institución; la docente solo ve los grupos de los que es titular (HU37-E4).
  */
 export function MiGrupoPage() {
@@ -52,6 +57,7 @@ function Grupo({ grupo }: { grupo: GrupoDetalle }) {
   const hoy = diaDeHoy();
   const hora = horaDelDia(grupo.horario, hoy);
   const nombreHoy = DIAS[hoy - 1]?.nombre ?? 'domingo';
+  const salida = useSalida(grupo.id);
   return (
     <>
       <section className="tarjeta" aria-label={grupo.nombre}>
@@ -60,6 +66,8 @@ function Grupo({ grupo }: { grupo: GrupoDetalle }) {
           {grupo.estudiantes === 1 ? '1 estudiante' : `${grupo.estudiantes} estudiantes`}
         </p>
       </section>
+      {salida.data && <Salida salida={salida.data} />}
+      {salida.isError && <Alerta nivel="advertencia" titulo={salida.error.message} />}
       <ResumenHorario horario={grupo.horario} titulo="Hora de salida" resaltar={hoy} />
       <Alerta nivel="info" titulo={hora ? `Hoy, ${nombreHoy}, salen a las ${hora}` : `Hoy, ${nombreHoy}, no hay clase`}>
         El horario semanal lo define la institución. Un cambio para un día puntual lo registras en Hora salida.
@@ -70,7 +78,7 @@ function Grupo({ grupo }: { grupo: GrupoDetalle }) {
           titulo={`Desde el ${fechaCorta(grupo.horarioProgramado.vigenteDesde)}`}
         />
       )}
-      {grupo.listaEstudiantes.length > 0 && (
+      {!salida.data && grupo.listaEstudiantes.length > 0 && (
         <section className="tarjeta" aria-label="Estudiantes">
           <h2 className="t-etiqueta t-sutil">ESTUDIANTES</h2>
           <ul className="lista-nombres">
@@ -80,6 +88,40 @@ function Grupo({ grupo }: { grupo: GrupoDetalle }) {
           </ul>
         </section>
       )}
+    </>
+  );
+}
+
+/** HU06-E1: el avance y cada estudiante con su estado y sus novedades. */
+function Salida({ salida }: { salida: SalidaDelGrupo }) {
+  return (
+    <>
+      <Avance salida={salida} />
+      <ul className="lista lista--tarjeta" aria-label="Estudiantes">
+        {salida.estudiantes.map((e) => (
+          <li
+            key={e.uuid}
+            className={`fila-estudiante${e.restriccion && !e.entrega ? ' fila-estudiante--restriccion' : ''}`}
+          >
+            <span className="fila-estudiante__info">
+              <span className="fila-estudiante__nombre">{nombreDe(e)}</span>
+              <span className="fila-estudiante__detalle">
+                {e.entrega
+                  ? `${horaDe(e.entrega.momento)} · ${e.entrega.adulto}${e.entrega.tipo === 'TITULAR' ? '' : ' (tercero)'}`
+                  : e.restriccion
+                    ? '⊘ Restricción activa'
+                    : e.terceros.length > 0
+                      ? `Tercero autorizado · ${e.terceros.join(', ')}`
+                      : 'Sin novedades'}
+              </span>
+            </span>
+            <BadgeEstado estado={e.entrega ? 'entregado' : 'presente'} />
+          </li>
+        ))}
+      </ul>
+      <Link className="boton boton--primario" to="/">
+        ⊡ Escanear pase
+      </Link>
     </>
   );
 }
