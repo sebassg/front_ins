@@ -134,6 +134,28 @@ describe('autorizar a un tercero (HU05)', () => {
   });
 
   it.each([
+    ['el grupo no tiene titular', null, 'El grupo aún no tiene docente titular'],
+    ['el correo no salió', { nombre: 'Ana María Restrepo', avisada: false }, 'No se pudo avisar a la docente por correo'],
+  ])('HU05-E1: dice por qué no se avisó a la docente: %s', async (_caso, docente, titulo) => {
+    fetchFalso({
+      ...conPases(pase),
+      ...rutaVentana,
+      'POST /autorizaciones': () => ({ status: 201, body: { autorizacion, docente } }),
+    });
+    renderizarConSesion('/autorizar/nueva', 'ACUDIENTE');
+    await screen.findByRole('region', { name: 'Elige el día' });
+    await userEvent.click(dia(17));
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+    await userEvent.type(screen.getByLabelText('Nombres *'), 'Luz Dary');
+    await userEvent.type(screen.getByLabelText('Apellidos *'), 'Ruiz');
+    await userEvent.type(screen.getByLabelText('Número de documento *'), '1017244901');
+    await userEvent.selectOptions(screen.getByLabelText('Parentesco con el estudiante *'), 'TIO');
+    await userEvent.click(screen.getByRole('button', { name: 'Autorizar' }));
+
+    expect(await screen.findByText(titulo)).toBeInTheDocument();
+  });
+
+  it.each([
     ['restringida, junto al documento', 'numeroDocumento', 'Esta persona no puede recoger al menor. Comunícate con coordinación'],
     ['fuera de plazo, en una alerta', 'fecha', 'Faltan menos de 2 horas para la salida. Este caso se tramita como excepción ante coordinación'],
   ])('HU05-E5: persona o fecha %s', async (_caso, campo, message) => {
