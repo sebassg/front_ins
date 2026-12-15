@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm, type Path } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { estudiantesApi } from '../../api/estudiantes';
+import { gruposApi } from '../../api/grupos';
 import { PARENTESCOS, TIPOS_DOCUMENTO, type RegistrarEstudianteBody } from '../../api/tipos';
 import { Alerta } from '../../components/Alerta';
 import { Campo, CampoSelector } from '../../components/Campo';
@@ -95,7 +96,7 @@ export function RegistrarEstudiantePage() {
   useEncabezado({ titulo: 'Nuevo estudiante', volverA: '/estudiantes', sinNavegacion: true });
   const navegar = useNavigate();
   const queryClient = useQueryClient();
-  const grupos = useQuery({ queryKey: ['grupos'], queryFn: estudiantesApi.grupos });
+  const grupos = useQuery({ queryKey: ['grupos'], queryFn: ({ signal }) => gruposApi.listar(signal) });
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
 
   const {

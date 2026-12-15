@@ -211,3 +211,52 @@ export interface FichaDeCuenta extends CuentaDePersonal {
   /** Si ya definió su contraseña con el enlace de activación (HU33-E1). */
   activada: boolean;
 }
+
+// --- Grupos (HU36, HU37, HU38 y HU32) ---------------------------------------
+
+/** Un día de clase: ISO 8601 (1 es lunes, 6 es sábado) y su hora de salida `HH:MM`. */
+export interface DiaDeClase {
+  dia: number;
+  hora: string;
+}
+
+/** La docente titular de un grupo (HU32-E1). */
+export interface Titular {
+  uuid: string;
+  nombres: string;
+  apellidos: string;
+}
+
+/** GET grupos (HU37-E1): un grupo del listado. La docente recibe solo los suyos (HU37-E4). */
+export interface GrupoResumen extends Grupo {
+  /** El horario que rige hoy, de lunes a sábado. */
+  horario: DiaDeClase[];
+  /** «L–J 12:00 · V 11:00». */
+  horarioResumido: string;
+  docente: Titular | null;
+  /** Estudiantes activos. */
+  estudiantes: number;
+}
+
+/** Una entrada del historial del grupo (HU38-E3), leída de la bitácora. */
+export interface CambioDelGrupo {
+  accion: string;
+  fecha: string;
+  autor: string | null;
+  detalle: Record<string, unknown> | null;
+}
+
+/** GET grupos/:id (HU37-E2). */
+export interface GrupoDetalle extends GrupoResumen {
+  /** El horario semanal que rige desde mañana, si se cambió hoy (HU38-E2). */
+  horarioProgramado: { vigenteDesde: string; horario: DiaDeClase[] } | null;
+  listaEstudiantes: { uuid: string; nombres: string; apellidos: string }[];
+  historial: CambioDelGrupo[];
+}
+
+/** POST grupos (HU36-E1). */
+export interface CrearGrupoBody {
+  nombre: string;
+  horario: DiaDeClase[];
+  docenteUuid?: string;
+}

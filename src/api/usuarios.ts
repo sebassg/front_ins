@@ -18,6 +18,16 @@ export const usuariosApi = {
     return peticion<PaginaCuentas>(`/usuarios?${query}`, { signal });
   },
 
+  /**
+   * HU32: las cuentas docentes, para elegir la titular de un grupo. Sin los
+   * filtros de HU29 todavía, se pide una página grande y se filtra aquí.
+   */
+  docentes: async (signal?: AbortSignal) => {
+    const query = new URLSearchParams({ pagina: '1', porPagina: '100' });
+    const { usuarios } = await peticion<PaginaCuentas>(`/usuarios?${query}`, { signal });
+    return usuarios.filter((u) => u.rol === 'DOCENTE');
+  },
+
   ficha: (uuid: string, signal?: AbortSignal) =>
     peticion<FichaDeCuenta>(`/usuarios/${encodeURIComponent(uuid)}`, { signal }),
 };

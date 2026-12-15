@@ -19,6 +19,13 @@ import { EditarFichaPage } from './pages/estudiantes/EditarFichaPage';
 import { EstudiantesPage } from './pages/estudiantes/EstudiantesPage';
 import { FichaEstudiantePage } from './pages/estudiantes/FichaEstudiantePage';
 import { RegistrarEstudiantePage } from './pages/estudiantes/RegistrarEstudiantePage';
+import { EditarGrupoPage } from './pages/grupos/EditarGrupoPage';
+import { GrupoPage } from './pages/grupos/GrupoPage';
+import { GruposPage } from './pages/grupos/GruposPage';
+import { HorarioGrupoPage } from './pages/grupos/HorarioGrupoPage';
+import { MiGrupoPage } from './pages/grupos/MiGrupoPage';
+import { NuevoGrupoPage } from './pages/grupos/NuevoGrupoPage';
+import { TitularGrupoPage } from './pages/grupos/TitularGrupoPage';
 
 function crearQueryClient() {
   return new QueryClient({
@@ -80,6 +87,17 @@ export function Rutas() {
             <Route path="/estudiantes/nuevo" element={<RegistrarEstudiantePage />} />
             <Route path="/estudiantes/:uuid" element={<FichaEstudiantePage />} />
             <Route path="/estudiantes/:uuid/editar" element={<EditarFichaPage />} />
+            {/* HU36 a HU38 y HU32 (flujo F6): grupos, horario semanal y docente titular. */}
+            <Route path="/grupos" element={<GruposPage />} />
+            <Route path="/grupos/nuevo" element={<NuevoGrupoPage />} />
+            <Route path="/grupos/:id" element={<GrupoPage />} />
+            <Route path="/grupos/:id/editar" element={<EditarGrupoPage />} />
+            <Route path="/grupos/:id/horario" element={<HorarioGrupoPage />} />
+            <Route path="/grupos/:id/titular" element={<TitularGrupoPage />} />
+          </Route>
+          {/* HU37-E3: la docente ve su grupo en modo lectura. */}
+          <Route element={<RutaPorRol roles={['DOCENTE']} />}>
+            <Route path="/grupo" element={<MiGrupoPage />} />
           </Route>
           <Route path="/:seccion" element={<SeccionPendientePage />} />
         </Route>

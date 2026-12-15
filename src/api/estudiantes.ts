@@ -4,7 +4,6 @@ import type {
   ActualizarEstudianteBody,
   EstudianteRegistrado,
   FichaEstudiante,
-  Grupo,
   PaginaEstudiantes,
   RegistrarEstudianteBody,
 } from './tipos';
@@ -14,8 +13,6 @@ import type {
 export const POR_PAGINA = 20;
 
 export const estudiantesApi = {
-  grupos: () => peticion<Grupo[]>('/grupos'),
-
   buscar: ({ buscar, pagina }: { buscar: string; pagina: number }, signal?: AbortSignal) => {
     const query = new URLSearchParams({ pagina: String(pagina), porPagina: String(POR_PAGINA) });
     if (buscar) query.set('buscar', buscar);

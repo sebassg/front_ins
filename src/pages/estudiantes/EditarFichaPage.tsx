@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm, type Path } from 'react-hook-form';
 import { Link, useParams } from 'react-router';
 import { estudiantesApi } from '../../api/estudiantes';
+import { gruposApi } from '../../api/grupos';
 import {
   PARENTESCOS,
   TIPOS_DOCUMENTO,
@@ -19,7 +20,8 @@ import { useEncabezado } from '../../components/encabezado';
 import { aplicarErroresDelServidor, resumenErrores } from '../../formularios/errores';
 import { editarFichaSchema, type EditarFichaForm } from '../../estudiantes/esquemas';
 import { ESTADO_ESTUDIANTE, ESTADO_VINCULO } from '../../estudiantes/etiquetas';
-import { fechaAsiento, formatearDocumento, formatearTelefono } from '../../estudiantes/formato';
+import { HistorialCambios, type Asiento } from '../../components/HistorialCambios';
+import { formatearDocumento, formatearTelefono } from '../../estudiantes/formato';
 import { useFicha } from '../../estudiantes/useFicha';
 
 type CampoFicha = Path<EditarFichaForm>;
@@ -107,7 +109,7 @@ export function EditarFichaPage() {
  */
 function FormularioFicha({ ficha }: { ficha: FichaEstudiante }) {
   const queryClient = useQueryClient();
-  const grupos = useQuery({ queryKey: ['grupos'], queryFn: estudiantesApi.grupos });
+  const grupos = useQuery({ queryKey: ['grupos'], queryFn: ({ signal }) => gruposApi.listar(signal) });
   const nombresGrupo = new Map(grupos.data?.map((g) => [g.id, g.nombre]) ?? []);
   if (ficha.grupo) nombresGrupo.set(ficha.grupo.id, ficha.grupo.nombre);
   const titular = ficha.acudientes.find((a) => a.titular);
@@ -348,7 +350,7 @@ function Historial({
   legible: (c: CampoFicha, v: string) => string;
 }) {
   const titular = ficha.acudientes.find((a) => a.titular);
-  const asientos: { fecha: string; titulo: string; detalle: string }[] = [];
+  const asientos: Asiento[] = [];
 
   if (ficha.actualizadoPor) {
     const quien = `${ficha.actualizadoPor} (Personal administrativo)`;
@@ -375,23 +377,5 @@ function Historial({
     detalle: `Acudiente titular: ${titular ? `${titular.nombres} ${titular.apellidos}` : 'sin asignar'}${autorizacion}`,
   });
 
-  return (
-    <section className="tarjeta historial" aria-labelledby="historial-titulo">
-      <h2 id="historial-titulo" className="t-etiqueta t-sutil">
-        HISTORIAL DE AUDITORÍA
-      </h2>
-      <ol className="historial__lista">
-        {asientos.map((a) => (
-          <li key={a.titulo + a.fecha} className="asiento">
-            <span className="asiento__punto" aria-hidden="true" />
-            <div className="asiento__texto">
-              <p className="t-etiqueta t-sutil">{fechaAsiento(a.fecha)}</p>
-              <p className="t-pequeno asiento__titulo">{a.titulo}</p>
-              <p className="t-pequeno t-suave">{a.detalle}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
+  return <HistorialCambios asientos={asientos} />;
 }
