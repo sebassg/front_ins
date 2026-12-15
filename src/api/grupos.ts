@@ -1,5 +1,12 @@
 import { peticion } from './client';
-import type { CrearGrupoBody, DiaDeClase, GrupoDetalle, GrupoResumen } from './tipos';
+import type {
+  CambioRegistrado,
+  CrearGrupoBody,
+  DiaDeClase,
+  GrupoDetalle,
+  GrupoResumen,
+  RegistrarCambioHoraBody,
+} from './tipos';
 
 /**
  * Endpoints de back_ins/src/modules/grupos: HU36 (crear), HU37 (consultar),
@@ -27,5 +34,12 @@ export const gruposApi = {
     peticion<GrupoDetalle>(`/grupos/${encodeURIComponent(id)}/docente`, {
       method: 'PATCH',
       body: { docenteUuid },
+    }),
+
+  /** HU23-E1: cambia la hora de salida de uno o varios días y avisa. */
+  cambiarHora: ({ id, ...body }: RegistrarCambioHoraBody & { id: string }) =>
+    peticion<CambioRegistrado>(`/grupos/${encodeURIComponent(id)}/cambios-hora`, {
+      method: 'POST',
+      body,
     }),
 };

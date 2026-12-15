@@ -124,6 +124,7 @@ describe('inicio de sesión (HU12 / HU27)', () => {
         status: 200,
         body: { accessToken: 'a-1', refreshToken: 'r-1', usuario: { ...usuario, rol: 'DOCENTE' } },
       }),
+      'GET /grupos': () => ({ status: 200, body: [] }),
     });
     renderizar();
     await userEvent.type(screen.getByLabelText('Documento o usuario institucional'), '1000000003');
@@ -134,10 +135,9 @@ describe('inicio de sesión (HU12 / HU27)', () => {
     expect(menu).toHaveTextContent(/Escanear.*Mi grupo.*Hora salida.*Más/);
     expect(menu).not.toHaveTextContent('Autorizar');
 
-    // El único identificador del backlog que llega a la pantalla: una sección
-    // pendiente cita la historia que la abre, nunca su épica.
+    // Hora salida (HU23) ya está construida: abre la del grupo de la docente.
     await userEvent.click(screen.getByRole('link', { name: /Hora salida/ }));
-    expect(await screen.findByText('Esta sección llega con HU23.')).toBeInTheDocument();
+    expect(await screen.findByText('Aún no tienes un grupo asignado')).toBeInTheDocument();
   });
 
   it('una ruta fuera del menú del rol devuelve a la entrada con el mensaje (HU27-E2)', async () => {

@@ -1256,3 +1256,110 @@ a.fila-estudiante--restriccion:hover {
   padding-left: var(--s5);
   font-size: 14px;
 }
+
+/* --- Calendario de selección múltiple (F7 paso 2; HU23) --- */
+.calendario {
+  padding: var(--s3);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+}
+
+.calendario__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s2);
+}
+
+.calendario__mes {
+  margin: 0;
+  font-weight: 700;
+}
+
+.calendario__mover {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  background: none;
+  border: 0;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.calendario__mover:disabled {
+  color: var(--texto-sutil);
+  cursor: default;
+}
+
+.calendario__rejilla {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--s1);
+  text-align: center;
+}
+
+.calendario__dia-semana {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-sutil);
+}
+
+.calendario__fecha {
+  min-height: 40px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  background: var(--superficie-2);
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.calendario__fecha:disabled {
+  color: var(--texto-sutil);
+  background: none;
+  cursor: default;
+}
+
+.calendario__fecha--hoy {
+  border-color: var(--borde-fuerte);
+}
+
+.calendario__fecha--elegida {
+  font-weight: 700;
+  color: var(--texto-sobre-relleno);
+  background: var(--accion-primaria);
+}
+
+/* Cada día elegido con su hora habitual y la nueva (F7 paso 3) */
+.cambio-dias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cambio-dias li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cambio-dias s {
+  color: var(--texto-sutil);
+}
+
+/* Botón con aspecto de enlace, dentro de un texto */
+.boton-enlace {
+  padding: 0;
+  font-weight: 600;
+  color: var(--tinta-acento);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

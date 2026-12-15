@@ -57,3 +57,58 @@ export function fechaCorta(iso: string): string {
     .replace(' de ', ' ')
     .replace('.', '');
 }
+
+/** La fecha de hoy en Colombia, `YYYY-MM-DD`. */
+export function hoyISO(ahora = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: ZONA,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(ahora);
+}
+
+/** El día de la semana ISO (1 es lunes, 7 es domingo) de una fecha `YYYY-MM-DD`. */
+export function diaDeSemana(fecha: string): number {
+  const [a, m, d] = fecha.split('-').map(Number);
+  const dia = new Date(Date.UTC(a, m - 1, d)).getUTCDay();
+  return dia === 0 ? 7 : dia;
+}
+
+/** `YYYY-MM-DD` → «jue 10 dic». */
+export function fechaDia(iso: string): string {
+  const [a, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat('es-CO', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(a, m - 1, d)))
+    .replace(/[,.]/g, '')
+    .replace(' de ', ' ');
+}
+
+/** «jue 10 dic», «jue 10 dic y vie 11 dic», «lun 14 dic, mar 15 dic y mié 16 dic». */
+export function listaDeFechas(fechas: string[]): string {
+  const textos = [...fechas].sort().map(fechaDia);
+  return textos.length <= 1 ? (textos[0] ?? '') : `${textos.slice(0, -1).join(', ')} y ${textos.at(-1)}`;
+}
+
+/** Lo que el front sabe de un grupo para saber su hora de salida en una fecha. */
+interface ConHorario {
+  horario: DiaDeClase[];
+  horarioProgramado: { vigenteDesde: string; horario: DiaDeClase[] } | null;
+  proximosCambios: { fecha: string; hora: string }[];
+}
+
+/** La hora del horario semanal que rige esa fecha, sin cambios puntuales. */
+export function horaHabitual(grupo: ConHorario, fecha: string): string | null {
+  const programado = grupo.horarioProgramado;
+  const horario = programado && fecha >= programado.vigenteDesde ? programado.horario : grupo.horario;
+  return horaDelDia(horario, diaDeSemana(fecha));
+}
+
+/**
+ * La hora de salida efectiva de una fecha (RN-S54): el cambio puntual de ese
+ * día si lo hay (HU23); si no, la del horario semanal. Es la misma regla de
+ * `HoraSalidaService` en back_ins, con lo que trae el detalle del grupo.
+ */
+export function horaEfectiva(grupo: ConHorario, fecha: string): string | null {
+  return grupo.proximosCambios.find((c) => c.fecha === fecha)?.hora ?? horaHabitual(grupo, fecha);
+}

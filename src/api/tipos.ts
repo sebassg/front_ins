@@ -246,10 +246,23 @@ export interface CambioDelGrupo {
   detalle: Record<string, unknown> | null;
 }
 
+/** HU23: el cambio puntual de la hora de salida de una fecha; prevalece sobre el horario semanal. */
+export interface CambioPuntual {
+  cambio: string;
+  fecha: string;
+  hora: string;
+  horaAnterior: string;
+  motivo: MotivoCambio;
+  detalle: string | null;
+  autor: string | null;
+}
+
 /** GET grupos/:id (HU37-E2). */
 export interface GrupoDetalle extends GrupoResumen {
   /** El horario semanal que rige desde mañana, si se cambió hoy (HU38-E2). */
   horarioProgramado: { vigenteDesde: string; horario: DiaDeClase[] } | null;
+  /** HU23: los cambios puntuales de hoy en adelante. */
+  proximosCambios: CambioPuntual[];
   listaEstudiantes: { uuid: string; nombres: string; apellidos: string }[];
   historial: CambioDelGrupo[];
 }
@@ -259,4 +272,29 @@ export interface CrearGrupoBody {
   nombre: string;
   horario: DiaDeClase[];
   docenteUuid?: string;
+}
+
+/** Los motivos de un cambio de hora (catálogo de EP05). */
+export const MOTIVOS_CAMBIO = {
+  FESTIVIDAD: 'Festividad',
+  REUNION_DOCENTES: 'Reunión de docentes',
+  TERMINO_ANTICIPADO: 'Término anticipado de clases',
+  JORNADA_PEDAGOGICA: 'Jornada pedagógica',
+  OTRO: 'Otro',
+} as const;
+export type MotivoCambio = keyof typeof MOTIVOS_CAMBIO;
+
+/** POST grupos/:id/cambios-hora (HU23-E1). */
+export interface RegistrarCambioHoraBody {
+  fechas: string[];
+  hora: string;
+  motivo: MotivoCambio;
+  detalle?: string;
+}
+
+/** Lo que responde el registro del cambio: los días y a cuántos se avisó. */
+export interface CambioRegistrado {
+  cambio: string;
+  dias: { fecha: string; horaAnterior: string; hora: string }[];
+  avisados: number;
 }
