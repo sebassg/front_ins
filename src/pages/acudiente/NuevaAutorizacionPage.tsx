@@ -162,7 +162,7 @@ function Plazo({ fecha, ventana }: { fecha: string; ventana: VentanaAutorizacion
   );
 }
 
-const CAMPOS = ['nombres', 'apellidos', 'tipoDocumento', 'numeroDocumento', 'parentesco'] as const;
+const CAMPOS = ['nombres', 'apellidos', 'tipoDocumento', 'numeroDocumento', 'parentesco', 'correo'] as const;
 
 function Datos({
   estudiante,
@@ -187,7 +187,7 @@ function Datos({
     formState: { errors },
   } = useForm<TerceroForm, unknown, Tercero>({
     resolver: zodResolver(terceroSchema),
-    defaultValues: { nombres: '', apellidos: '', tipoDocumento: 'CC', numeroDocumento: '' },
+    defaultValues: { nombres: '', apellidos: '', tipoDocumento: 'CC', numeroDocumento: '', correo: '' },
   });
 
   const enviar = handleSubmit(async (tercero) => {
@@ -248,6 +248,14 @@ function Datos({
           </option>
         ))}
       </CampoSelector>
+      <Campo
+        etiqueta="Correo (opcional)"
+        type="email"
+        autoComplete="off"
+        ayuda="Solo para avisarle si cambia la hora de salida de ese día."
+        error={errors.correo?.message}
+        {...register('correo')}
+      />
       <button type="submit" className="boton boton--primario" disabled={registro.isPending}>
         {registro.isPending ? 'Autorizando…' : 'Autorizar'}
       </button>

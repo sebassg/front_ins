@@ -118,6 +118,10 @@ describe('autorizar a un tercero (HU05)', () => {
     await userEvent.type(screen.getByLabelText('Apellidos *'), 'Ruiz Ospina');
     await userEvent.type(screen.getByLabelText('Número de documento *'), '1.017.244.901');
     await userEvent.selectOptions(screen.getByLabelText('Parentesco con el estudiante *'), 'TIO');
+    await userEvent.type(screen.getByLabelText('Correo (opcional)'), 'luz');
+    await userEvent.click(screen.getByRole('button', { name: 'Autorizar' }));
+    expect(await screen.findByText('Revisa el correo: debe verse como nombre@correo.com.')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Correo (opcional)'), '@correo.com');
     await userEvent.click(screen.getByRole('button', { name: 'Autorizar' }));
 
     expect(await screen.findByText('Autorización registrada')).toBeInTheDocument();
@@ -130,6 +134,7 @@ describe('autorizar a un tercero (HU05)', () => {
       tipoDocumento: 'CC',
       numeroDocumento: '1017244901',
       parentesco: 'TIO',
+      correo: 'luz@correo.com',
     });
   });
 
@@ -137,7 +142,7 @@ describe('autorizar a un tercero (HU05)', () => {
     ['el grupo no tiene titular', null, 'El grupo aún no tiene docente titular'],
     ['el correo no salió', { nombre: 'Ana María Restrepo', avisada: false }, 'No se pudo avisar a la docente por correo'],
   ])('HU05-E1: dice por qué no se avisó a la docente: %s', async (_caso, docente, titulo) => {
-    fetchFalso({
+    const { llamadas } = fetchFalso({
       ...conPases(pase),
       ...rutaVentana,
       'POST /autorizaciones': () => ({ status: 201, body: { autorizacion, docente } }),
@@ -153,6 +158,8 @@ describe('autorizar a un tercero (HU05)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Autorizar' }));
 
     expect(await screen.findByText(titulo)).toBeInTheDocument();
+    // El correo en blanco no se envía.
+    expect(cuerpo(llamadas.find((l) => l.clave === 'POST /autorizaciones')!.init)).not.toHaveProperty('correo');
   });
 
   it.each([
