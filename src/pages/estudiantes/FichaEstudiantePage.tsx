@@ -7,7 +7,7 @@ import { BadgeEstado } from '../../components/BadgeEstado';
 import { Cargando } from '../../components/Cargando';
 import { useEncabezado } from '../../components/encabezado';
 import { badgeEstudiante } from '../../estudiantes/etiquetas';
-import { edad, formatearDocumento, formatearTelefono, iniciales } from '../../estudiantes/formato';
+import { edad, fechaAsiento, formatearDocumento, formatearTelefono, iniciales } from '../../estudiantes/formato';
 import { useFicha } from '../../estudiantes/useFicha';
 import type { EstadoRegistro } from './RegistrarEstudiantePage';
 
@@ -55,6 +55,7 @@ export function FichaEstudiantePage() {
   }
 
   const e = ficha.data;
+  const datos = e.autorizacionDatos;
   const titular = e.acudientes.find((a) => a.titular);
   const detalle = [e.grupo?.nombre ?? 'Sin grupo', e.fechaNacimiento && `${edad(e.fechaNacimiento)} años`]
     .filter(Boolean)
@@ -107,23 +108,28 @@ export function FichaEstudiantePage() {
               {titular.telefono ? formatearTelefono(titular.telefono) : '—'}
             </Dato>
             <Dato etiqueta="Correo">{titular.correo ?? '—'}</Dato>
+            <Dato etiqueta="Vínculo">{titular.estado === 'ACTIVO' ? 'Activo' : 'Inactivo'}</Dato>
           </dl>
         </section>
       ) : (
         <p className="tarjeta t-pequeno t-suave">Este estudiante no tiene acudiente titular.</p>
       )}
 
-      {/* Terceros autorizados llega con HU05: la tarjeta se muestra, sin enlace. */}
-      <section className="tarjeta" aria-label="Terceros autorizados">
-        <div className="tarjeta__fila">
-          <div className="ficha__info">
-            <p className="tarjeta__titulo">Terceros autorizados</p>
-            <p className="t-pequeno t-suave">Disponible con HU05</p>
-          </div>
-          <span className="tarjeta__chevron" aria-hidden="true">
-            ›
-          </span>
-        </div>
+      <h2 className="eyebrow">Registro</h2>
+      <section className="tarjeta" aria-label="Registro">
+        <dl className="lista-datos">
+          <Dato etiqueta="Autorización de datos">
+            {!datos
+              ? 'Sin registrar'
+              : datos.revocadoEn
+                ? `Revocada · ${fechaAsiento(datos.revocadoEn)}`
+                : `${datos.otorgadoPor} · ${fechaAsiento(datos.otorgadoEn)} · aviso ${datos.versionAviso}`}
+          </Dato>
+          <Dato etiqueta="Último cambio">
+            {e.actualizadoPor ? `${e.actualizadoPor} · ` : ''}
+            {fechaAsiento(e.actualizadoEn)}
+          </Dato>
+        </dl>
       </section>
 
       <div className="espaciador" />

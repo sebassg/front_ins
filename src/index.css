@@ -504,9 +504,19 @@ input {
   cursor: pointer;
 }
 
-.barra__titulo {
+.barra__textos {
   flex: 1;
   min-width: 0;
+}
+
+.barra__persona {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.barra__titulo {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

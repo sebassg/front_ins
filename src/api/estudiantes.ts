@@ -13,9 +13,13 @@ import type {
 export const POR_PAGINA = 20;
 
 export const estudiantesApi = {
-  buscar: ({ buscar, pagina }: { buscar: string; pagina: number }, signal?: AbortSignal) => {
+  buscar: (
+    { buscar, grupoId, pagina }: { buscar: string; grupoId: string; pagina: number },
+    signal?: AbortSignal,
+  ) => {
     const query = new URLSearchParams({ pagina: String(pagina), porPagina: String(POR_PAGINA) });
     if (buscar) query.set('buscar', buscar);
+    if (grupoId) query.set('grupoId', grupoId);
     return peticion<PaginaEstudiantes>(`/estudiantes?${query}`, { signal });
   },
 

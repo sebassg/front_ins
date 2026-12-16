@@ -1,8 +1,9 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { authApi } from '../../api/auth';
 import { usuariosApi } from '../../api/usuarios';
+import { useAuth } from '../../auth/auth-context';
 import { Alerta } from '../../components/Alerta';
 import { Avatar } from '../../components/Avatar';
 import { BadgeEstado } from '../../components/BadgeEstado';
@@ -41,6 +42,19 @@ export function FichaCuentaPage() {
     queryFn: ({ signal }) => usuariosApi.ficha(uuid, signal),
   });
   const reenvio = useMutation({ mutationFn: authApi.reenviarActivacion });
+  const { usuario } = useAuth();
+  const queryClient = useQueryClient();
+  const [confirmando, setConfirmando] = useState(false);
+  const baja = useMutation({
+    mutationFn: usuariosApi.desactivar,
+    onSuccess: async () => {
+      setConfirmando(false);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['cuenta', uuid] }),
+        queryClient.invalidateQueries({ queryKey: ['cuentas'] }),
+      ]);
+    },
+  });
   const nombre = ficha.data ? `${ficha.data.nombres} ${ficha.data.apellidos}` : 'Cuenta';
   useEncabezado({ titulo: nombre, volverA: '/cuentas' });
 
@@ -60,6 +74,8 @@ export function FichaCuentaPage() {
 
   const c = ficha.data;
   const pendiente = c.estado === 'PENDIENTE_ACTIVACION';
+  // Nadie se quita el acceso a sí mismo: el servicio también lo rechaza.
+  const puedeDesactivar = c.estado !== 'INACTIVO' && c.uuid !== usuario?.uuid && !creada;
 
   return (
     <>
@@ -122,6 +138,37 @@ export function FichaCuentaPage() {
         >
           {reenvio.isPending ? 'Reenviando…' : 'Reenviar enlace de activación'}
         </button>
+      )}
+
+      {baja.isSuccess && (
+        <Alerta nivel="exito" titulo="Cuenta desactivada">
+          {nombre} ya no puede ingresar y se cerraron sus sesiones. Su historial se conserva.
+        </Alerta>
+      )}
+      {baja.isError && <Alerta nivel="advertencia" titulo={baja.error.message} />}
+      {puedeDesactivar && !confirmando && (
+        <button type="button" className="boton boton--terciario" onClick={() => setConfirmando(true)}>
+          Desactivar cuenta
+        </button>
+      )}
+      {puedeDesactivar && confirmando && (
+        <section className="tarjeta tarjeta--acciones" aria-label="Confirmar desactivación">
+          <p className="t-pequeno">
+            {nombre} no podrá volver a ingresar y se cerrarán sus sesiones en todos los dispositivos. Por
+            ahora la cuenta no se puede reactivar desde la aplicación. ¿Desactivarla?
+          </p>
+          <button
+            type="button"
+            className="boton boton--secundario"
+            disabled={baja.isPending}
+            onClick={() => baja.mutate(uuid)}
+          >
+            {baja.isPending ? 'Desactivando…' : 'Sí, desactivar'}
+          </button>
+          <button type="button" className="boton boton--terciario" onClick={() => setConfirmando(false)}>
+            No, conservarla
+          </button>
+        </section>
       )}
 
       <div className="espaciador" />

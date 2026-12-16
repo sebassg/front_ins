@@ -1,11 +1,13 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { estudiantesApi, POR_PAGINA } from '../../api/estudiantes';
+import { gruposApi } from '../../api/grupos';
 import { Alerta } from '../../components/Alerta';
 import { BadgeEstado } from '../../components/BadgeEstado';
 import { Campo } from '../../components/Campo';
 import { Cargando } from '../../components/Cargando';
+import { Filtro } from '../../components/Filtro';
 import { FilaEstudiante } from '../../components/FilaEstudiante';
 import { useEncabezado } from '../../components/encabezado';
 import { useDiferido } from '../../components/useDiferido';
@@ -17,15 +19,20 @@ export function EstudiantesPage() {
   useEncabezado({ titulo: 'Estudiantes', volverA: '', pleno: true });
   const [texto, setTexto] = useState('');
   const buscar = useDiferido(texto.trim());
+  // El grupo va en la URL, como los filtros de Cuentas: al volver de una ficha sigue puesto.
+  const [params, setParams] = useSearchParams();
+  const grupoId = params.get('grupo') ?? '';
+  const grupos = useQuery({ queryKey: ['grupos'], queryFn: ({ signal }) => gruposApi.listar(signal) });
 
   const consulta = useInfiniteQuery({
-    queryKey: ['estudiantes', buscar],
-    queryFn: ({ pageParam, signal }) => estudiantesApi.buscar({ buscar, pagina: pageParam }, signal),
+    queryKey: ['estudiantes', { buscar, grupoId }],
+    queryFn: ({ pageParam, signal }) => estudiantesApi.buscar({ buscar, grupoId, pagina: pageParam }, signal),
     initialPageParam: 1,
     getNextPageParam: (ultima, paginas) =>
       paginas.length * POR_PAGINA < ultima.total ? paginas.length + 1 : undefined,
   });
   const estudiantes = consulta.data?.pages.flatMap((p) => p.estudiantes) ?? [];
+  const total = consulta.data?.pages[0].total ?? 0;
 
   return (
     <>
@@ -38,6 +45,15 @@ export function EstudiantesPage() {
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
         />
+        <div className="filtros">
+          <Filtro
+            etiqueta="Filtrar por grupo"
+            todos="Todos los grupos"
+            valor={grupoId}
+            opciones={Object.fromEntries((grupos.data ?? []).map((g) => [g.id, g.nombre]))}
+            alCambiar={(v) => setParams(v ? { grupo: v } : {}, { replace: true })}
+          />
+        </div>
       </search>
 
       {consulta.isPending && <Cargando />}
@@ -48,7 +64,17 @@ export function EstudiantesPage() {
       )}
       {consulta.isSuccess && estudiantes.length === 0 && (
         <p className="lista__vacia t-pequeno t-suave">
-          {buscar ? `No hay estudiantes que coincidan con «${buscar}».` : 'Aún no hay estudiantes registrados.'}
+          {buscar
+            ? `No hay estudiantes que coincidan con «${buscar}»${grupoId ? ' en ese grupo' : ''}.`
+            : grupoId
+              ? 'Ese grupo no tiene estudiantes.'
+              : 'Aún no hay estudiantes registrados.'}
+        </p>
+      )}
+      {estudiantes.length > 0 && (
+        <p className="lista__resumen t-pequeno t-suave" role="status">
+          {total} {total === 1 ? 'estudiante' : 'estudiantes'}
+          {grupoId && ' en ese grupo'}
         </p>
       )}
       {estudiantes.length > 0 && (

@@ -46,6 +46,41 @@ describe('ficha de una cuenta del personal (HU29-E2)', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('desactiva la cuenta solo después de confirmar (HU27-E3)', async () => {
+    let estado = 'ACTIVO';
+    const { llamadas } = fetchFalso({
+      ...rutaRenovar,
+      [`GET /usuarios/${UUID_CUENTA}`]: () => ({ status: 200, body: { ...fichaCuenta, estado, activada: true } }),
+      [`PATCH /usuarios/${UUID_CUENTA}/desactivar`]: () => {
+        estado = 'INACTIVO';
+        return { status: 204 };
+      },
+    });
+    renderizarConSesion(`/cuentas/${UUID_CUENTA}`);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Desactivar cuenta' }));
+    expect(llamadas.some((l) => l.clave.startsWith('PATCH'))).toBe(false);
+    await userEvent.click(screen.getByRole('button', { name: 'Sí, desactivar' }));
+
+    expect(await screen.findByText('Cuenta desactivada')).toBeInTheDocument();
+    expect(await screen.findByText('Desactivada')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Desactivar cuenta' })).not.toBeInTheDocument();
+  });
+
+  it('no ofrece desactivar la cuenta propia', async () => {
+    fetchFalso({
+      ...rutaRenovar,
+      'GET /usuarios/u-adm': () => ({
+        status: 200,
+        body: { ...fichaCuenta, uuid: 'u-adm', estado: 'ACTIVO', activada: true },
+      }),
+    });
+    renderizarConSesion('/cuentas/u-adm');
+
+    expect(await screen.findByText('Activa')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Desactivar cuenta' })).not.toBeInTheDocument();
+  });
+
   it('una cuenta que no existe lleva de vuelta al listado', async () => {
     fetchFalso({
       ...rutaRenovar,

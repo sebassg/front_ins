@@ -31,6 +31,23 @@ describe('ficha del estudiante (HU02-E2)', () => {
     );
   });
 
+  it('muestra el vínculo, la autorización de datos y quién hizo el último cambio', async () => {
+    fetchFalso({
+      ...rutaRenovar,
+      [`GET /estudiantes/${UUID}`]: () => ({
+        status: 200,
+        body: { ...ficha, actualizadoPor: 'Patricia Soto', actualizadoEn: '2026-03-04T15:30:00.000Z' },
+      }),
+    });
+    renderizarConSesion(`/estudiantes/${UUID}`);
+
+    const registro = within(await screen.findByRole('region', { name: 'Registro' }));
+    expect(registro.getByText(/^Marta L\. Gómez Peláez · .* · aviso 2026-11$/)).toBeInTheDocument();
+    expect(registro.getByText(/^Patricia Soto · 04 mar/)).toBeInTheDocument();
+    expect(screen.getByText('Activo')).toBeInTheDocument();
+    expect(screen.queryByText('Terceros autorizados')).not.toBeInTheDocument();
+  });
+
   it('dice qué hacer si el estudiante no existe', async () => {
     fetchFalso({
       ...rutaRenovar,

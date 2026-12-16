@@ -101,7 +101,15 @@ en los correos (`URL_RESTABLECER_CONTRASENA` y `URL_APP` en su `.env`).
   por estado son `<select>` nativos con forma de chip y van en la URL. El
   detalle de cada fila dice el rol y el documento, no el grupo: `GET usuarios`
   no lo trae.
-- **Ficha** (49:155): «Terceros autorizados» se muestra sin enlace hasta HU05 (autorizar a un tercero).
+- **Ficha** (49:155): no lleva la tarjeta «Terceros autorizados»: esas
+  autorizaciones las ve el acudiente (HU05). Sí lleva «Registro», que el
+  diseño no trae, con la autorización de datos y el último cambio (HU02-E2).
+- **Estudiantes** (49:21): filtro por grupo y total de resultados (HU02-E1),
+  con los mismos chips de «Cuentas».
+- **Barra superior**: en las pantallas principales muestra, bajo el título, el
+  nombre de quien inició sesión (HU27-E1).
+- **Ficha de una cuenta**: «Desactivar cuenta» con confirmación en la misma
+  pantalla (HU27-E3). La reactivación (HU31-E2) no está construida.
 - **Editar ficha** (49:225): no hay frame para editar los datos del
   estudiante; siguen la misma plantilla en una sola pantalla con los del
   acudiente. El tipo y número de documento no se pueden cambiar (el backend no

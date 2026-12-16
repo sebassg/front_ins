@@ -68,6 +68,33 @@ describe('listado de estudiantes (HU02-E1)', () => {
     expect(busqueda.at(-1)!.clave).toBe('GET /estudiantes?pagina=1&porPagina=20&buscar=Lopera');
   });
 
+  it('dice el total y filtra por grupo', async () => {
+    const { llamadas } = fetchFalso({
+      ...rutaRenovar,
+      'GET /grupos': () => ({ status: 200, body: grupos }),
+      'GET /estudiantes': ({ url }) => ({
+        status: 200,
+        body: url.includes('grupoId=1') ? { total: 1, estudiantes: [pagina.estudiantes[0]] } : pagina,
+      }),
+    });
+    renderizarConSesion('/estudiantes');
+    expect(await screen.findByText('2 estudiantes')).toBeInTheDocument();
+
+    await screen.findByRole('option', { name: 'Transición A' });
+    await userEvent.selectOptions(screen.getByLabelText('Filtrar por grupo'), 'Transición A');
+
+    expect(await screen.findByText('1 estudiante en ese grupo')).toBeInTheDocument();
+    expect(llamadas.at(-1)!.clave).toBe('GET /estudiantes?pagina=1&porPagina=20&grupoId=1');
+  });
+
+  it('la barra superior dice quién inició sesión (HU27-E1)', async () => {
+    fetchFalso({ ...rutaRenovar, 'GET /estudiantes': () => ({ status: 200, body: pagina }) });
+    renderizarConSesion('/estudiantes');
+
+    await screen.findByRole('list', { name: 'Estudiantes' });
+    expect(within(screen.getByRole('banner')).getByText('Patricia Soto')).toBeInTheDocument();
+  });
+
   it('lleva al registro de un estudiante', async () => {
     fetchFalso({
       ...rutaRenovar,
