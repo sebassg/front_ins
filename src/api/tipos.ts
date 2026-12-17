@@ -366,6 +366,8 @@ export interface RegistrarAutorizacionBody {
   tipoDocumento: TipoDocumento;
   numeroDocumento: string;
   parentesco: Parentesco;
+  /** HU23-E3: solo para avisarle un cambio de hora de ese día. */
+  correo?: string;
 }
 
 /** Una autorización, como la ve el titular que la otorgó (HU05-E7). */

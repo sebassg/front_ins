@@ -36,6 +36,10 @@ export const usuariosApi = {
     return usuarios;
   },
 
+  /** HU27-E3: impide nuevos ingresos y cierra las sesiones abiertas. */
+  desactivar: (uuid: string) =>
+    peticion<void>(`/usuarios/${encodeURIComponent(uuid)}/desactivar`, { method: 'PATCH' }),
+
   ficha: (uuid: string, signal?: AbortSignal) =>
     peticion<FichaDeCuenta>(`/usuarios/${encodeURIComponent(uuid)}`, { signal }),
 };

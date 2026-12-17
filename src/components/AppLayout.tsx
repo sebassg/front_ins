@@ -27,7 +27,8 @@ export function AppLayout() {
     (ubicacion.state as { accesoDenegado?: boolean } | null)?.accesoDenegado === true;
   // En el inicio no hay a dónde volver: el botón solo aparece en las secciones.
   const volverA = encabezado?.volverA ?? (enInicio ? undefined : '/');
-  const titulo = encabezado?.titulo ?? `${usuario.nombres} ${usuario.apellidos}`;
+  const persona = `${usuario.nombres} ${usuario.apellidos}`;
+  const titulo = encabezado?.titulo ?? persona;
 
   return (
     <EncabezadoContexto value={setEncabezado}>
@@ -43,7 +44,11 @@ export function AppLayout() {
               ←
             </button>
           )}
-          <p className="barra__titulo t-h3">{titulo}</p>
+          <div className="barra__textos">
+            <p className="barra__titulo t-h3">{titulo}</p>
+            {/* HU27-E1: en las pantallas principales, quién inició sesión. */}
+            {!volverA && titulo !== persona && <p className="barra__persona t-pequeno">{persona}</p>}
+          </div>
         </header>
         <main className={`app__cuerpo${encabezado?.pleno ? ' app__cuerpo--pleno' : ''}`}>
           {accesoDenegado && <Alerta nivel="critica" titulo={MENSAJE_SIN_PERMISO} />}

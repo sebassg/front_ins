@@ -7,6 +7,7 @@ import { Alerta } from '../../components/Alerta';
 import { BadgeEstado } from '../../components/BadgeEstado';
 import { Campo } from '../../components/Campo';
 import { Cargando } from '../../components/Cargando';
+import { Filtro } from '../../components/Filtro';
 import { FilaEstudiante } from '../../components/FilaEstudiante';
 import { useEncabezado } from '../../components/encabezado';
 import { useDiferido } from '../../components/useDiferido';
@@ -22,33 +23,6 @@ import { formatearDocumento, iniciales } from '../../estudiantes/formato';
 /** Un filtro de la URL, o «todos» si falta o no es una de sus opciones. */
 function opcion<T extends string>(valor: string | null, opciones: Record<T, string>): T | '' {
   return valor !== null && Object.hasOwn(opciones, valor) ? (valor as T) : '';
-}
-
-function Filtro({
-  etiqueta,
-  todos,
-  valor,
-  opciones,
-  alCambiar,
-}: {
-  etiqueta: string;
-  todos: string;
-  valor: string;
-  opciones: Record<string, string>;
-  alCambiar: (valor: string) => void;
-}) {
-  return (
-    <span className={`filtro${valor ? ' filtro--activo' : ''}`}>
-      <select aria-label={etiqueta} value={valor} onChange={(e) => alCambiar(e.target.value)}>
-        <option value="">{todos}</option>
-        {Object.entries(opciones).map(([clave, texto]) => (
-          <option key={clave} value={clave}>
-            {texto}
-          </option>
-        ))}
-      </select>
-    </span>
-  );
 }
 
 /** «Cuentas» (flujo F8, pasos 1 y 7; HU29-E1): el personal con acceso al sistema. */

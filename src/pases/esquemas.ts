@@ -28,6 +28,17 @@ export const terceroSchema = z.object({
   parentesco: z.enum(Object.keys(PARENTESCOS) as [keyof typeof PARENTESCOS], {
     error: 'Selecciona el parentesco con el estudiante.',
   }),
+  /** Opcional: vacío no se envía. */
+  correo: z
+    .string()
+    .trim()
+    .transform((v) => v || undefined)
+    .pipe(
+      z
+        .email('Revisa el correo: debe verse como nombre@correo.com.')
+        .max(150, 'Usa máximo 150 caracteres.')
+        .optional(),
+    ),
 });
 export type TerceroForm = z.input<typeof terceroSchema>;
 export type Tercero = z.output<typeof terceroSchema>;

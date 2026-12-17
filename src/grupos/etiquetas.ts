@@ -1,6 +1,6 @@
-import type { CambioDelGrupo, Titular } from '../api/tipos';
+import { MOTIVOS_CAMBIO, type CambioDelGrupo, type Titular } from '../api/tipos';
 import type { Asiento } from '../components/HistorialCambios';
-import { fechaCorta } from './horario';
+import { fechaCorta, fechaDia } from './horario';
 
 export const nombreDe = (t: Pick<Titular, 'nombres' | 'apellidos'>) => `${t.nombres} ${t.apellidos}`;
 
@@ -53,6 +53,27 @@ export function asientoDelGrupo(c: CambioDelGrupo, docentes: Map<string, string>
           ? `${autor} · ${docente(d.anterior)} → ${docente(d.nueva)}`
           : `${autor} · ${docente(d.nueva)}`,
       };
+    // HU23: lo hace la titular o el personal administrativo, y la bitácora solo
+    // trae el nombre: no se le pone rol.
+    case 'HORA_SALIDA_MODIFICADA': {
+      const dias = Array.isArray(d.dias) ? (d.dias as { fecha: string; anterior: string; nueva: string }[]) : [];
+      const motivo = texto(d.detalleMotivo) ?? MOTIVOS_CAMBIO[d.motivo as keyof typeof MOTIVOS_CAMBIO];
+      return {
+        fecha: c.fecha,
+        titulo: 'Cambio puntual de la hora de salida',
+        detalle: [c.autor, ...dias.map((x) => `${fechaDia(x.fecha)}: ${x.anterior} → ${x.nueva}`), motivo]
+          .filter(Boolean)
+          .join(' · '),
+      };
+    }
+    case 'AVISO_NOTIFICADO': {
+      const n = typeof d.destinatarios === 'number' ? d.destinatarios : 0;
+      return {
+        fecha: c.fecha,
+        titulo: 'Aviso del cambio de hora',
+        detalle: [c.autor, `por correo a ${n} ${n === 1 ? 'persona' : 'personas'}`].filter(Boolean).join(' · '),
+      };
+    }
     default:
       return { fecha: c.fecha, titulo: 'Cambio en el grupo', detalle: autor };
   }

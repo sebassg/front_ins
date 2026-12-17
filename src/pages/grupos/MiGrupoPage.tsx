@@ -11,7 +11,7 @@ import { nombreDe } from '../../grupos/etiquetas';
 import { horaDe } from '../../pases/formato';
 import { Avance } from '../porteria/AvanceDeMisGrupos';
 import { useSalida } from '../porteria/useSalida';
-import { DIAS, diaDeHoy, fechaCorta, horaDelDia } from '../../grupos/horario';
+import { DIAS, diaDeHoy, fechaCorta, horaEfectiva, hoyISO } from '../../grupos/horario';
 
 /**
  * «Mi grupo» de la docente: la salida de hoy con su avance y sus novedades
@@ -55,7 +55,7 @@ export function MiGrupoPage() {
 
 function Grupo({ grupo }: { grupo: GrupoDetalle }) {
   const hoy = diaDeHoy();
-  const hora = horaDelDia(grupo.horario, hoy);
+  const hora = horaEfectiva(grupo, hoyISO());
   const nombreHoy = DIAS[hoy - 1]?.nombre ?? 'domingo';
   const salida = useSalida(grupo.id);
   return (
